@@ -4,13 +4,13 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
 import { tools } from "../../../utils/constants";
-import { RepositoryDetails } from "../../../types";
+import { IRepositoryDetails } from "../../../types";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const modifyRepositoryVisibility = async (accessToken: string, owner: string, repository: string, visibility: 'public' | 'private' | 'internal') => {
-    const renameRepositoryResponse = await axios.patch<Partial<RepositoryDetails>>(apis.modifyRepositoryVisibilityApi(owner, repository), {visibility}, buildHeader(accessToken));
-    const renameRepositoryResponseData: Partial<RepositoryDetails> = renameRepositoryResponse.data;
+    const renameRepositoryResponse = await axios.patch<Partial<IRepositoryDetails>>(apis.modifyRepositoryVisibilityApi(owner, repository), {visibility}, buildHeader(accessToken));
+    const renameRepositoryResponseData: Partial<IRepositoryDetails> = renameRepositoryResponse.data;
 
     return renameRepositoryResponseData.visibility;
 }

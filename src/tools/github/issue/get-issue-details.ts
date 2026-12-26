@@ -3,14 +3,14 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
-import { IssueDetails } from "../../../types";
+import { IIssueDetails } from "../../../types";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const getIssueDetails = async (accessToken: string, owner: string, repository: string, issueNumber: number) => {
-    const response = await axios.get<IssueDetails>(apis.getIssueDetailsApi(owner, repository, issueNumber), buildHeader(accessToken));
-    const issue: IssueDetails = response.data;
+    const response = await axios.get<IIssueDetails>(apis.getIssueDetailsApi(owner, repository, issueNumber), buildHeader(accessToken));
+    const issue: IIssueDetails = response.data;
 
     return {
         id: issue.id,

@@ -3,7 +3,7 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
-import { IssueDetails } from "../../../types";
+import { IIssueDetails } from "../../../types";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
@@ -17,7 +17,7 @@ const createIssue = async (accessToken: string, owner: string, repository: strin
     if (body) payload.body = body;
     if (labels?.length) payload.labels = labels;
 
-    const {data} = await axios.post<IssueDetails>(apis.createIssueApi(owner, repository), payload, buildHeader(accessToken));
+    const {data} = await axios.post<IIssueDetails>(apis.createIssueApi(owner, repository), payload, buildHeader(accessToken));
 
     return {
         issueNumber: data.number,

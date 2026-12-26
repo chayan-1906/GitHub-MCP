@@ -1,6 +1,6 @@
-import { Tool } from "../types";
+import { ITool } from "../types";
 
-export const generateHomepageHTML = (toolsByCategory: Record<string, Tool[]>, port: number): string => {
+export const generateHomepageHTML = (toolsByCategory: Record<string, ITool[]>, port: number): string => {
     const categories = Object.keys(toolsByCategory);
 
     return `<!DOCTYPE html>

@@ -6,18 +6,18 @@ import { transport } from "../../server";
 import { tools } from "../../utils/constants";
 import { apis, buildHeader } from "../../utils/apis";
 import { getGitHubAccessToken } from "../../services/OAuth";
-import { GitBlob, GitCommit, GitTree } from "../../types";
+import { IGitBlob, IGitCommit, IGitTree } from "../../types";
 
 const commitRemoteFile = async (accessToken: string, owner: string, repository: string, branch: string, filePath: string, fileContent: string, commitMessage: string, parentCommitSha?: string, baseTreeSha?: string) => {
     /* Create blob for the new/updated file */
-    const {data: blob} = await axios.post<GitBlob>(
+    const {data: blob} = await axios.post<IGitBlob>(
         apis.createBlobApi(owner, repository),
         {content: fileContent, encoding: 'utf-8'},
         buildHeader(accessToken),
     );
 
     /* Create a new tree that includes the blob */
-    const {data: newTree} = await axios.post<GitTree>(
+    const {data: newTree} = await axios.post<IGitTree>(
         apis.createTreeApi(owner, repository),
         {
             base_tree: baseTreeSha,
@@ -41,7 +41,7 @@ const commitRemoteFile = async (accessToken: string, owner: string, repository: 
         commitPayload.parents = [parentCommitSha];
     }
 
-    const {data: newCommit} = await axios.post<GitCommit>(
+    const {data: newCommit} = await axios.post<IGitCommit>(
         apis.createCommitApi(owner, repository),
         commitPayload,
         buildHeader(accessToken),

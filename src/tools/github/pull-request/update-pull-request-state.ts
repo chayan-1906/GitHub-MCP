@@ -3,13 +3,13 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
-import { PullRequest } from "../../../types";
+import { IPullRequest } from "../../../types";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const updatePullRequestState = async (accessToken: string, owner: string, repository: string, prNumber: number, state: string) => {
-    const {data} = await axios.patch<Partial<PullRequest>>(apis.updatePullRequestStateApi(owner, repository, prNumber), {state}, buildHeader(accessToken));
+    const {data} = await axios.patch<Partial<IPullRequest>>(apis.updatePullRequestStateApi(owner, repository, prNumber), {state}, buildHeader(accessToken));
 
     return {
         repository: `${owner}/${repository}`,

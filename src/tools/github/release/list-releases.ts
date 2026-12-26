@@ -2,14 +2,14 @@ import { z } from "zod";
 import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
-import { Release } from "../../../types";
+import { IRelease } from "../../../types";
 import { transport } from "../../../server";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const listReleases = async (accessToken: string, owner: string, repository: string, perPage: number, currentPage: number) => {
-    const {data} = await axios.get<Release[]>(apis.listReleasesApi(owner, repository, perPage, currentPage), buildHeader(accessToken));
+    const {data} = await axios.get<IRelease[]>(apis.listReleasesApi(owner, repository, perPage, currentPage), buildHeader(accessToken));
 
     return data.map(({
                          id,
@@ -24,7 +24,7 @@ const listReleases = async (accessToken: string, owner: string, repository: stri
                          author,
                          tarball_url,
                          zipball_url,
-                     }: Partial<Release>) => ({
+                     }: Partial<IRelease>) => ({
         id,
         tagName: tag_name,
         name,

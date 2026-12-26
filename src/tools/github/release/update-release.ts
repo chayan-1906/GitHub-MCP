@@ -2,7 +2,7 @@ import { z } from "zod";
 import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
-import { Release } from "../../../types";
+import { IRelease } from "../../../types";
 import { transport } from "../../../server";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
@@ -25,7 +25,7 @@ const updateRelease = async (accessToken: string, owner: string, repository: str
     if (prerelease !== undefined) payload.prerelease = prerelease;
     if (targetCommitish) payload.target_commitish = targetCommitish;
 
-    const {data} = await axios.patch<Partial<Release>>(apis.updateReleaseApi(owner, repository, releaseId), payload, buildHeader(accessToken));
+    const {data} = await axios.patch<Partial<IRelease>>(apis.updateReleaseApi(owner, repository, releaseId), payload, buildHeader(accessToken));
 
     return {
         id: data.id,

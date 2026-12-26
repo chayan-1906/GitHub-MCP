@@ -5,23 +5,23 @@ import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
-import { Collaborator, Invitation } from "../../../types";
+import { ICollaborator, IInvitation } from "../../../types";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const listCollaborators = async (accessToken: string, owner: string, repository: string) => {
     const [collaboratorsResponse, invitationsResponse] = await Promise.all([
-        axios.get<Collaborator[]>(apis.listCollaboratorsApi(owner, repository), buildHeader(accessToken)),
-        axios.get<Invitation[]>(apis.listInvitationsApi(owner, repository), buildHeader(accessToken)),
+        axios.get<ICollaborator[]>(apis.listCollaboratorsApi(owner, repository), buildHeader(accessToken)),
+        axios.get<IInvitation[]>(apis.listInvitationsApi(owner, repository), buildHeader(accessToken)),
     ]);
 
-    const collaborators = (collaboratorsResponse.data || []).map(({login, html_url, permissions}: Collaborator) => ({
+    const collaborators = (collaboratorsResponse.data || []).map(({login, html_url, permissions}: ICollaborator) => ({
         username: login,
         htmlUrl: html_url,
         role: permissions?.admin ? 'admin' : permissions?.push ? 'write' : 'read',
         status: 'accepted' as const,
     }));
 
-    const invitations = (invitationsResponse.data || []).map(({id, invitee, permissions}: Invitation) => ({
+    const invitations = (invitationsResponse.data || []).map(({id, invitee, permissions}: IInvitation) => ({
         invitationId: id,
         username: invitee?.login,
         htmlUrl: invitee?.html_url,

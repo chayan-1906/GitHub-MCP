@@ -1,21 +1,21 @@
 // home page
-export interface ToolParameter {
+export interface IToolParameter {
     name: string;
     techDescription: string;
     userFriendlyDescription: string;
     optional?: boolean;
 }
 
-export interface Tool {
+export interface ITool {
     name: string;
     category: string;
     techDescription: string;
     userFriendlyDescription: string;
-    parameters: ToolParameter[];
+    parameters: IToolParameter[];
 }
 
 // repositoryDetailsApi:: https://api.github.com/repos/chayan-1906/Busgo-React-Native
-interface Owner {
+interface IOwner {
     login: string;
     id: number;
     node_id: string;
@@ -37,13 +37,13 @@ interface Owner {
     site_admin: boolean;
 }
 
-export interface RepositoryDetails {
+export interface IRepositoryDetails {
     id: number;
     node_id: string;
     name: string;
     full_name: string;
     private: boolean;
-    owner: Owner;
+    owner: IOwner;
     html_url: string;
     description: string;
     fork: boolean;
@@ -123,7 +123,7 @@ export interface RepositoryDetails {
 }
 
 // createRepositoryApi:: https://api.github.com/user/repos
-export interface CreateRepositoryParams {
+export interface ICreateRepositoryParams {
     name: string;
     description?: string;
     isPrivate?: boolean;
@@ -131,7 +131,7 @@ export interface CreateRepositoryParams {
 }
 
 // listCollaboratorsApi:: https://api.github.com/repos/${owner}/${repository}/collaborators
-export interface Collaborator {
+export interface ICollaborator {
     login: string;
     html_url: string;
     permissions: {
@@ -141,7 +141,7 @@ export interface Collaborator {
 }
 
 // listInvitationsApi:: https://api.github.com/repos/${owner}/${repository}/invitations
-export interface Invitation {
+export interface IInvitation {
     id: string;
     invitee: {
         login: string;
@@ -151,19 +151,19 @@ export interface Invitation {
 }
 
 // listAllBranchesApi:: https://api.github.com/repos/chayan-1906/Busgo-React-Native/branches
-interface CommitInfo {
+interface ICommitInfo {
     sha: string;
     url: string;
 }
 
-export interface BranchDetails {
+export interface IBranchDetails {
     name: string;
-    commit: CommitInfo;
+    commit: ICommitInfo;
     protected: boolean;
 }
 
 // listFilesApi:: https://api.github.com/repos/chayan-1906/Busgo-React-Native/git/trees/master?recursive=1
-export interface FileItem {
+export interface IFileItem {
     path: string;
     mode: string;
     type: "blob" | "tree" | "commit"; // file, directory, or submodule
@@ -172,45 +172,45 @@ export interface FileItem {
     url: string;
 }
 
-export interface FilterOptions {
+export interface IFilterOptions {
     pattern?: string;
     fileType?: 'files' | 'directories';
     limit?: number;
     offset?: number;
 }
 
-export interface TreeNode {
+export interface ITreeNode {
     name: string;
     path: string;
     type: 'blob' | 'tree';
     size?: number;
-    children?: TreeNode[];
+    children?: ITreeNode[];
     sha: string;
     url: string;
 }
 
-export interface PaginationInfo {
+export interface IPaginationInfo {
     hasMore: boolean;
     currentOffset: number;
     suggestedNextOffset: number;
     totalResults: number;
 }
 
-export interface FileTree {
+export interface IFileTree {
     sha: string;
     url: string;
-    tree: FileItem[];
+    tree: IFileItem[];
     truncated: boolean;
 }
 
 // getFileContentApi:: https://api.github.com/repos/chayan-1906/Busgo-React-Native/contents/src/index.dt.ts?ref=master
-interface GitHubContentLink {
+interface IGitHubContentLink {
     self: string;
     git: string;
     html: string;
 }
 
-export interface GitHubContent {
+export interface IGitHubContent {
     name: string;
     path: string;
     sha: string;
@@ -222,17 +222,17 @@ export interface GitHubContent {
     type: 'file' | 'dir' | 'symlink' | 'submodule';
     content?: string; // only in single file response
     encoding?: 'base64'; // only in single file response
-    _links: GitHubContentLink;
+    _links: IGitHubContentLink;
 }
 
 // createBlobApi:: https://api.github.com/repos/owner/repo/git/blobs
-export interface GitBlob {
+export interface IGitBlob {
     sha: string;
     url: string;
 }
 
 // createTreeApi:: https://api.github.com/repos/owner/repo/git/trees
-export interface GitTree {
+export interface IGitTree {
     sha: string;
     url: string;
     tree: Array<{
@@ -246,7 +246,7 @@ export interface GitTree {
 }
 
 // createCommitApi:: https://api.github.com/repos/owner/repo/git/commits
-export interface GitCommit {
+export interface IGitCommit {
     sha: string;
     url: string;
     html_url: string;
@@ -270,11 +270,11 @@ export interface GitCommit {
         url: string;
         html_url: string;
     }>;
-    files: CommitFile[];
+    files: ICommitFile[];
 }
 
 // commitDetailsApi:: https://api.github.com/repos/owner/repo/commits/sha
-export interface CommitFile {
+export interface ICommitFile {
     filename: string;
     status: 'added' | 'removed' | 'modified' | 'renamed' | 'copied' | 'changed' | 'unchanged';
     additions: number;
@@ -290,7 +290,7 @@ export interface CommitFile {
 
 // listIssuesApi:: https://api.github.com/repos/repos/chayan-1906/School-Management-Next.js/issues
 // issueDetailsApi:: https://api.github.com/repos/repos/chayan-1906/School-Management-Next.js/issues/1
-export interface IssueDetails {
+export interface IIssueDetails {
     id: number;
     number: number;
     title: string;
@@ -346,7 +346,7 @@ export interface IssueDetails {
 }
 
 // issueCommentsApis:: https://api.github.com/repos/repos/chayan-1906/School-Management-Next.js/issues/1/comments
-interface IssueUser {
+interface IIssueUser {
     login: string;
     id: number;
     avatar_url: string;
@@ -354,14 +354,14 @@ interface IssueUser {
     type: string;
 }
 
-export interface IssueAssignee {
+export interface IIssueAssignee {
     login: string;
     id: number;
     avatar_url: string;
     html_url: string;
 }
 
-interface CommentReactions {
+interface ICommentReactions {
     total_count: number;
     "+1": number;
     "-1": number;
@@ -373,21 +373,21 @@ interface CommentReactions {
     eyes: number;
 }
 
-export interface IssueComment {
+export interface IIssueComment {
     id: number;
     body: string;
     created_at: string;
     updated_at: string;
-    user: IssueUser;
+    user: IIssueUser;
     html_url: string;
     issue_url: string;
-    reactions: CommentReactions;
+    reactions: ICommentReactions;
     author_association: string;
 }
 
 // listReleasesApi:: https://api.github.com/repos/owner/repo/releases
 // createReleaseApi:: https://api.github.com/repos/owner/repo/releases
-export interface Release {
+export interface IRelease {
     id: number;
     tag_name: string;
     name: string;
@@ -408,7 +408,7 @@ export interface Release {
 }
 
 // listPullRequestsApi:: https://api.github.com/repos/owner/repo/pulls
-export interface PullRequest {
+export interface IPullRequest {
     id: number;
     number: number;
     title: string;
@@ -473,7 +473,7 @@ export interface PullRequest {
 }
 
 // mergePullRequestApi:: https://api.github.com/repos/owner/repo/pulls/{number}/merge
-export interface MergeResponse {
+export interface IMergeResponse {
     sha: string;
     merged: boolean;
     message: string;
@@ -481,7 +481,7 @@ export interface MergeResponse {
 
 // getPullRequestReviewsApi:: https://api.github.com/repos/owner/repo/pulls/{number}/reviews
 // createPullRequestReviewApi:: https://api.github.com/repos/owner/repo/pulls/{number}/reviews
-export interface PullRequestReview {
+export interface IPullRequestReview {
     id: number;
     user: {
         login: string;
@@ -499,7 +499,7 @@ export interface PullRequestReview {
 }
 
 // requestPullRequestReviewApi:: https://api.github.com/repos/owner/repo/pulls/{number}/requested_reviewers
-export interface ReviewRequest {
+export interface IReviewRequest {
     users: Array<{
         login: string;
         id: number;
@@ -515,7 +515,7 @@ export interface ReviewRequest {
 
 // dismissPullRequestReviewApi:: https://api.github.com/repos/owner/repo/pulls/{number}/reviews/{review_id}/dismissals
 // markPullRequestReviewApi:: https://api.github.com/repos/owner/repo/pulls/{number}/reviews/{review_id}/events
-export interface ReviewResponse {
+export interface IReviewResponse {
     message: string;
-    review?: PullRequestReview;
+    review?: IPullRequestReview;
 }

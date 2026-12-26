@@ -2,16 +2,16 @@ import { z } from "zod";
 import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
-import { GitCommit } from "../../../types";
+import { IGitCommit } from "../../../types";
 import { transport } from "../../../server";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const listPullRequestCommits = async (accessToken: string, owner: string, repository: string, prNumber: number, perPage: number, currentPage: number) => {
-    const commits = await axios.get<Partial<GitCommit>[]>(apis.listPullRequestCommitsApi(owner, repository, prNumber, perPage, currentPage), buildHeader(accessToken));
+    const commits = await axios.get<Partial<IGitCommit>[]>(apis.listPullRequestCommitsApi(owner, repository, prNumber, perPage, currentPage), buildHeader(accessToken));
 
-    return commits.data.map(({sha, html_url}: Partial<GitCommit>) => ({
+    return commits.data.map(({sha, html_url}: Partial<IGitCommit>) => ({
         sha: sha || '',
         url: html_url,
     }));

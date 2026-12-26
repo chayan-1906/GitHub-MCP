@@ -2,16 +2,16 @@ import { z } from "zod";
 import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
-import { CommitFile, GitCommit } from "../../../types";
 import { transport } from "../../../server";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
+import { ICommitFile, IGitCommit } from "../../../types";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const getCommitModifications = async (accessToken: string, owner: string, repository: string, commitSha: string) => {
-    const commit = await axios.get<GitCommit>(apis.commitDetailsApi(owner, repository, commitSha), buildHeader(accessToken));
+    const commit = await axios.get<IGitCommit>(apis.commitDetailsApi(owner, repository, commitSha), buildHeader(accessToken));
 
-    return commit.data.files.map(({filename, status, additions, deletions, changes, patch}: CommitFile) => ({
+    return commit.data.files.map(({filename, status, additions, deletions, changes, patch}: ICommitFile) => ({
         filename, status, additions, deletions, changes, patch
     }));
 }

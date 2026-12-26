@@ -3,13 +3,13 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../server";
-import { GitHubContent } from "../../types";
+import { IGitHubContent } from "../../types";
 import { tools } from "../../utils/constants";
 import { apis, buildHeader } from "../../utils/apis";
 import { getGitHubAccessToken } from "../../services/OAuth";
 
 const getFileContent = async (accessToken: string, owner: string, repository: string, filePath: string, branch: string) => {
-    const getFileContentResponse = await axios.get<GitHubContent>(apis.getFileContentApi(owner, repository, filePath, branch), buildHeader(accessToken));
+    const getFileContentResponse = await axios.get<IGitHubContent>(apis.getFileContentApi(owner, repository, filePath, branch), buildHeader(accessToken));
     const {content, encoding} = getFileContentResponse.data || {};
     if (encoding === 'base64' && content) {
         return Buffer.from(content, 'base64').toString('utf8');

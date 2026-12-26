@@ -4,13 +4,13 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
 import { tools } from "../../../utils/constants";
-import { RepositoryDetails } from "../../../types";
+import { IRepositoryDetails } from "../../../types";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const getRepositoryDetails = async (accessToken: string, owner: string, repository: string) => {
     try {
-        const repositoryDetailsResponse = await axios.get<RepositoryDetails>(
+        const repositoryDetailsResponse = await axios.get<IRepositoryDetails>(
             apis.repositoryDetailsApi(owner, repository),
             buildHeader(accessToken)
         );

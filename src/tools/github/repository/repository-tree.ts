@@ -7,10 +7,10 @@ import { transport } from "../../../server";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
-import { FileItem, FileTree, FilterOptions, PaginationInfo, TreeNode } from "../../../types";
+import { IFileItem, IFileTree, IFilterOptions, IPaginationInfo, ITreeNode } from "../../../types";
 
-const getRepositoryTree = async (accessToken: string, owner: string, repository: string, branch: string, options: FilterOptions = {}) => {
-    const listFilesResponse = await axios.get<FileTree>(apis.listFilesApi(owner, repository, branch), buildHeader(accessToken));
+const getRepositoryTree = async (accessToken: string, owner: string, repository: string, branch: string, options: IFilterOptions = {}) => {
+    const listFilesResponse = await axios.get<IFileTree>(apis.listFilesApi(owner, repository, branch), buildHeader(accessToken));
     const {tree, truncated} = listFilesResponse.data || {};
 
     if (!tree) {
@@ -46,9 +46,9 @@ const getRepositoryTree = async (accessToken: string, owner: string, repository:
     };
 }
 
-const buildTree = (files: FileItem[]): TreeNode[] => {
-    const root: TreeNode[] = [];
-    const pathMap = new Map<string, TreeNode>();
+const buildTree = (files: IFileItem[]): ITreeNode[] => {
+    const root: ITreeNode[] = [];
+    const pathMap = new Map<string, ITreeNode>();
 
     const sortedFiles = files.sort((a, b) => a.path.localeCompare(b.path));
 
@@ -56,7 +56,7 @@ const buildTree = (files: FileItem[]): TreeNode[] => {
         const pathParts = file.path.split('/');
         const fileName = pathParts[pathParts.length - 1];
 
-        const node: TreeNode = {
+        const node: ITreeNode = {
             name: fileName,
             path: file.path,
             type: file.type as 'blob' | 'tree',
@@ -84,7 +84,7 @@ const buildTree = (files: FileItem[]): TreeNode[] => {
     return root;
 }
 
-const formatTreeOutput = (result: Awaited<ReturnType<typeof getRepositoryTree>>, format: 'tree' | 'simple-tree' | 'detailed' = 'tree', paginationInfo?: PaginationInfo): string => {
+const formatTreeOutput = (result: Awaited<ReturnType<typeof getRepositoryTree>>, format: 'tree' | 'simple-tree' | 'detailed' = 'tree', paginationInfo?: IPaginationInfo): string => {
     const {files, truncated, total, showing, offset} = result;
 
     let output = '';
@@ -116,7 +116,7 @@ const formatTreeOutput = (result: Awaited<ReturnType<typeof getRepositoryTree>>,
 
     const tree = buildTree(files);
 
-    const renderTree = (nodes: TreeNode[], prefix: string = '', isLast: boolean = true): string => {
+    const renderTree = (nodes: ITreeNode[], prefix: string = '', isLast: boolean = true): string => {
         let result = '';
 
         nodes.forEach((node, index) => {

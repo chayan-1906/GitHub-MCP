@@ -3,13 +3,13 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
+import { IIssueDetails } from "../../../types";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
-import { IssueDetails } from "../../../types";
 
 const listIssues = async (accessToken: string, owner: string, repository: string, state: string, includePRs: boolean, perPage: number, currentPage: number, sort: string, direction: string) => {
-    const response = await axios.get<Partial<IssueDetails>[]>(apis.listIssuesApi(owner, repository, state, includePRs, perPage, currentPage, sort, direction), buildHeader(accessToken));
+    const response = await axios.get<Partial<IIssueDetails>[]>(apis.listIssuesApi(owner, repository, state, includePRs, perPage, currentPage, sort, direction), buildHeader(accessToken));
 
     return response.data.map(({
                                   number,
@@ -23,7 +23,7 @@ const listIssues = async (accessToken: string, owner: string, repository: string
                                   updated_at,
                                   html_url,
                                   pull_request,
-                              }: Partial<IssueDetails>) => ({
+                              }: Partial<IIssueDetails>) => ({
         number,
         title,
         state,

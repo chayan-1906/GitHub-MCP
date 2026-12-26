@@ -3,7 +3,7 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
-import { ReviewRequest } from "../../../types";
+import { IReviewRequest } from "../../../types";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
@@ -17,7 +17,7 @@ const requestPullRequestReview = async (accessToken: string, owner: string, repo
     if (reviewers && reviewers.length > 0) payload.reviewers = reviewers;
     if (teamReviewers && teamReviewers.length > 0) payload.team_reviewers = teamReviewers;
 
-    const {data} = await axios.post<ReviewRequest>(apis.requestPullRequestReviewApi(owner, repository, prNumber), payload, buildHeader(accessToken));
+    const {data} = await axios.post<IReviewRequest>(apis.requestPullRequestReviewApi(owner, repository, prNumber), payload, buildHeader(accessToken));
 
     return {
         requestedUsers: (data.users || []).map(({id, login, avatar_url, html_url}) => ({

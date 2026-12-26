@@ -3,7 +3,7 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
-import { PullRequest } from "../../../types";
+import { IPullRequest } from "../../../types";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
@@ -46,7 +46,7 @@ const createPullRequest = async (accessToken: string, owner: string, repository:
             deletions,
             changed_files,
         }
-    } = await axios.post<Partial<PullRequest>>(apis.createPullRequestApi(owner, repository), payload, buildHeader(accessToken));
+    } = await axios.post<Partial<IPullRequest>>(apis.createPullRequestApi(owner, repository), payload, buildHeader(accessToken));
 
     return {
         id,

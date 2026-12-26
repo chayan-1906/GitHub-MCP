@@ -3,8 +3,8 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
-import { PullRequestReview } from "../../../types";
 import { tools } from "../../../utils/constants";
+import { IPullRequestReview } from "../../../types";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
@@ -16,7 +16,7 @@ const markPullRequestReview = async (accessToken: string, owner: string, reposit
 
     if (body) payload.body = body;
 
-    const {data} = await axios.post<PullRequestReview>(apis.markPullRequestReviewApi(owner, repository, prNumber, reviewId), payload, buildHeader(accessToken));
+    const {data} = await axios.post<IPullRequestReview>(apis.markPullRequestReviewApi(owner, repository, prNumber, reviewId), payload, buildHeader(accessToken));
     const {id, user, body: reviewBody, state, submitted_at, commit_id, html_url, author_association} = data;
 
     return {

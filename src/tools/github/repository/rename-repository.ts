@@ -4,13 +4,13 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
 import { tools } from "../../../utils/constants";
-import { RepositoryDetails } from "../../../types";
+import { IRepositoryDetails } from "../../../types";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const renameRepository = async (accessToken: string, owner: string, oldName: string, newName: string) => {
-    const renameRepositoryResponse = await axios.patch<Partial<RepositoryDetails>>(apis.renameRepositoryApi(owner, oldName), {name: newName}, buildHeader(accessToken));
-    const {name, html_url}: Partial<RepositoryDetails> = renameRepositoryResponse.data;
+    const renameRepositoryResponse = await axios.patch<Partial<IRepositoryDetails>>(apis.renameRepositoryApi(owner, oldName), {name: newName}, buildHeader(accessToken));
+    const {name, html_url}: Partial<IRepositoryDetails> = renameRepositoryResponse.data;
 
     return {oldName, newName: name, htmlUrl: html_url};
 }

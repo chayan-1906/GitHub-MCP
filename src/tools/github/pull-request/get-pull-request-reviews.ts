@@ -3,13 +3,13 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
-import { PullRequestReview } from "../../../types";
 import { tools } from "../../../utils/constants";
+import { IPullRequestReview } from "../../../types";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const getPullRequestReviews = async (accessToken: string, owner: string, repository: string, prNumber: number, perPage: number, currentPage: number) => {
-    const reviews = await axios.get<PullRequestReview[]>(apis.getPullRequestReviewsApi(owner, repository, prNumber, perPage, currentPage), buildHeader(accessToken));
+    const reviews = await axios.get<IPullRequestReview[]>(apis.getPullRequestReviewsApi(owner, repository, prNumber, perPage, currentPage), buildHeader(accessToken));
 
     return reviews.data.map(({
                                  id,
@@ -21,7 +21,7 @@ const getPullRequestReviews = async (accessToken: string, owner: string, reposit
                                  html_url,
                                  author_association,
                                  pull_request_url,
-                             }: PullRequestReview) => ({
+                             }: IPullRequestReview) => ({
         id,
         reviewer: {
             username: user.login,

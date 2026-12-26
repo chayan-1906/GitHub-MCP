@@ -3,15 +3,15 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
-import { ReviewResponse } from "../../../types";
 import { tools } from "../../../utils/constants";
+import { IReviewResponse } from "../../../types";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const dismissPullRequestReview = async (accessToken: string, owner: string, repository: string, prNumber: number, reviewId: number, message: string) => {
     const payload = {message, event: "DISMISS"};
 
-    const {data} = await axios.put<ReviewResponse>(apis.dismissPullRequestReviewApi(owner, repository, prNumber, reviewId), payload, buildHeader(accessToken));
+    const {data} = await axios.put<IReviewResponse>(apis.dismissPullRequestReviewApi(owner, repository, prNumber, reviewId), payload, buildHeader(accessToken));
 
     return {
         message: data.message,

@@ -6,20 +6,20 @@ import { transport } from "../../../server";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
-import { IssueAssignee, IssueComment, IssueDetails } from "../../../types";
+import { IIssueAssignee, IIssueComment, IIssueDetails } from "../../../types";
 
 const getAllComments = async (accessToken: string, owner: string, repository: string, issueNumber: number) => {
-    const allComments: IssueComment[] = [];
+    const allComments: IIssueComment[] = [];
     let page = 1;
     const perPage = 100;
 
     while (true) {
-        const response = await axios.get<IssueComment[]>(
+        const response = await axios.get<IIssueComment[]>(
             apis.issueCommentsApi(owner, repository, issueNumber, perPage, page),
             buildHeader(accessToken),
         );
 
-        const comments: IssueComment[] = response.data;
+        const comments: IIssueComment[] = response.data;
         if (comments.length === 0) break;
 
         allComments.push(...comments);
@@ -33,11 +33,11 @@ const getAllComments = async (accessToken: string, owner: string, repository: st
 
 const getIssueComments = async (accessToken: string, owner: string, repository: string, issueNumber: number) => {
     const [issueResponse, comments] = await Promise.all([
-        axios.get<IssueDetails>(apis.getIssueDetailsApi(owner, repository, issueNumber), buildHeader(accessToken)),
+        axios.get<IIssueDetails>(apis.getIssueDetailsApi(owner, repository, issueNumber), buildHeader(accessToken)),
         getAllComments(accessToken, owner, repository, issueNumber)
     ]);
 
-    const issue: IssueDetails = issueResponse.data;
+    const issue: IIssueDetails = issueResponse.data;
 
     const participantsMap = new Map<string, {
         username: string;
@@ -57,7 +57,7 @@ const getIssueComments = async (accessToken: string, owner: string, repository: 
         roles: ['author'],
     });
 
-    issue.assignees.forEach((assignee: IssueAssignee) => {
+    issue.assignees.forEach((assignee: IIssueAssignee) => {
         const existing = participantsMap.get(assignee.login);
         participantsMap.set(assignee.login, {
             username: assignee.login,
@@ -69,7 +69,7 @@ const getIssueComments = async (accessToken: string, owner: string, repository: 
         });
     });
 
-    comments.forEach((comment: IssueComment) => {
+    comments.forEach((comment: IIssueComment) => {
         const existing = participantsMap.get(comment.user.login);
         participantsMap.set(comment.user.login, {
             username: comment.user.login,

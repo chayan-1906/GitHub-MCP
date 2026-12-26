@@ -6,11 +6,11 @@ import { transport } from "../../../server";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
-import { CreateRepositoryParams, RepositoryDetails } from "../../../types";
+import { ICreateRepositoryParams, IRepositoryDetails } from "../../../types";
 
-const createRepository = async (accessToken: string, options: CreateRepositoryParams) => {
+const createRepository = async (accessToken: string, options: ICreateRepositoryParams) => {
     const {name, description, isPrivate, autoInit} = options;
-    const createRepositoryResponse = await axios.post<Partial<RepositoryDetails>>(apis.createRepositoryApi(), {
+    const createRepositoryResponse = await axios.post<Partial<IRepositoryDetails>>(apis.createRepositoryApi(), {
         name,
         description,
         private: isPrivate ?? true,
@@ -21,7 +21,7 @@ const createRepository = async (accessToken: string, options: CreateRepositoryPa
         full_name,
         private: isPrivateRepository,
         html_url
-    }: Partial<RepositoryDetails> = createRepositoryResponse.data;
+    }: Partial<IRepositoryDetails> = createRepositoryResponse.data;
 
     return {
         name: repositoryName,

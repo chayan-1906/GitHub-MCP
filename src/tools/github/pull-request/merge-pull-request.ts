@@ -3,13 +3,13 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
-import { MergeResponse, PullRequest } from "../../../types";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
+import { IMergeResponse, IPullRequest } from "../../../types";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const mergePullRequest = async (accessToken: string, owner: string, repository: string, prNumber: number, mergeMethod: string, commitTitle?: string, commitMessage?: string) => {
-    const prDetails = await axios.get<PullRequest>(apis.getPullRequestDetailsApi(owner, repository, prNumber), buildHeader(accessToken));
+    const prDetails = await axios.get<IPullRequest>(apis.getPullRequestDetailsApi(owner, repository, prNumber), buildHeader(accessToken));
     const {state, draft, mergeable} = prDetails.data;
 
     if (state !== 'open') {
@@ -57,7 +57,7 @@ const mergePullRequest = async (accessToken: string, owner: string, repository: 
     if (commitTitle) payload.commit_title = commitTitle;
     if (commitMessage) payload.commit_message = commitMessage;
 
-    const {data} = await axios.put<MergeResponse>(apis.mergePullRequestApi(owner, repository, prNumber), payload, buildHeader(accessToken));
+    const {data} = await axios.put<IMergeResponse>(apis.mergePullRequestApi(owner, repository, prNumber), payload, buildHeader(accessToken));
     const {sha, merged} = data;
 
     return {

@@ -3,15 +3,15 @@ import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../../server";
-import { BranchDetails } from "../../../types";
+import { IBranchDetails } from "../../../types";
 import { tools } from "../../../utils/constants";
 import { apis, buildHeader } from "../../../utils/apis";
 import { getGitHubAccessToken } from "../../../services/OAuth";
 
 const listBranches = async (accessToken: string, owner: string, repository: string, perPage: number, currentPage: number) => {
-    const branches = await axios.get<Partial<BranchDetails>[]>(apis.listAllBranchesApi(owner, repository, perPage, currentPage), buildHeader(accessToken));
+    const branches = await axios.get<Partial<IBranchDetails>[]>(apis.listAllBranchesApi(owner, repository, perPage, currentPage), buildHeader(accessToken));
 
-    return branches.data.map(({name, commit, protected: isProtected}: Partial<BranchDetails>) => ({
+    return branches.data.map(({name, commit, protected: isProtected}: Partial<IBranchDetails>) => ({
         name: name || '',
         sha: commit ? commit.sha : '',
         isProtected: isProtected ?? false,
