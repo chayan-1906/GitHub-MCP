@@ -22,15 +22,18 @@ const listPullRequestCommits = async (accessToken: string, owner: string, reposi
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.listPRCommits;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
-            perPage: z.number().min(1).max(100).default(30).describe(toolConfig.parameters.find(p => p.name === 'perPage')?.techDescription || ''),
-            currentPage: z.number().min(1).default(1).describe(toolConfig.parameters.find(p => p.name === 'currentPage')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
+                perPage: z.number().min(1).max(100).default(30).describe(toolConfig.parameters.find(p => p.name === 'perPage')?.techDescription || ''),
+                currentPage: z.number().min(1).default(1).describe(toolConfig.parameters.find(p => p.name === 'currentPage')?.techDescription || ''),
+            },
+            annotations: {readOnlyHint: true},
         },
         async ({owner, repository, prNumber, perPage, currentPage}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

@@ -33,14 +33,17 @@ const updateRepository = async (accessToken: string, owner: string, repository: 
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.updateRepository;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            description: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'description')?.techDescription || ''),
-            tags: z.array(z.string()).optional().describe(toolConfig.parameters.find(p => p.name === 'tags')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                description: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'description')?.techDescription || ''),
+                tags: z.array(z.string()).optional().describe(toolConfig.parameters.find(p => p.name === 'tags')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: true},
         },
         async ({owner, repository, description, tags}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

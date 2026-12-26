@@ -23,15 +23,18 @@ const dismissPullRequestReview = async (accessToken: string, owner: string, repo
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.dismissPRReview;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
-            reviewId: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'reviewId')?.techDescription || ''),
-            message: z.string().describe(toolConfig.parameters.find(p => p.name === 'message')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
+                reviewId: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'reviewId')?.techDescription || ''),
+                message: z.string().describe(toolConfig.parameters.find(p => p.name === 'message')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: true},
         },
         async ({owner, repository, prNumber, reviewId, message}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

@@ -27,15 +27,18 @@ const replyToPullRequestComment = async (accessToken: string, owner: string, rep
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.replyToPRComment;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
-            threadId: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'threadId')?.techDescription || ''),
-            body: z.string().min(1).describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
+                threadId: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'threadId')?.techDescription || ''),
+                body: z.string().min(1).describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: false},
         },
         async ({owner, repository, prNumber, threadId, body}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

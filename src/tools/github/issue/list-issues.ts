@@ -40,18 +40,21 @@ const listIssues = async (accessToken: string, owner: string, repository: string
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.listIssues;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            state: z.enum(['open', 'closed', 'all']).default('open').describe(toolConfig.parameters.find(p => p.name === 'state')?.techDescription || ''),
-            includePRs: z.boolean().default(false).describe(toolConfig.parameters.find(p => p.name === 'includePRs')?.techDescription || ''),
-            sort: z.enum(['created', 'updated', 'comments']).default('created').describe(toolConfig.parameters.find(p => p.name === 'sort')?.techDescription || ''),
-            direction: z.enum(['asc', 'desc']).default('desc').describe(toolConfig.parameters.find(p => p.name === 'direction')?.techDescription || ''),
-            currentPage: z.number().min(1).default(1).describe(toolConfig.parameters.find(p => p.name === 'currentPage')?.techDescription || ''),
-            perPage: z.number().min(1).max(100).default(30).describe(toolConfig.parameters.find(p => p.name === 'perPage')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                state: z.enum(['open', 'closed', 'all']).default('open').describe(toolConfig.parameters.find(p => p.name === 'state')?.techDescription || ''),
+                includePRs: z.boolean().default(false).describe(toolConfig.parameters.find(p => p.name === 'includePRs')?.techDescription || ''),
+                sort: z.enum(['created', 'updated', 'comments']).default('created').describe(toolConfig.parameters.find(p => p.name === 'sort')?.techDescription || ''),
+                direction: z.enum(['asc', 'desc']).default('desc').describe(toolConfig.parameters.find(p => p.name === 'direction')?.techDescription || ''),
+                currentPage: z.number().min(1).default(1).describe(toolConfig.parameters.find(p => p.name === 'currentPage')?.techDescription || ''),
+                perPage: z.number().min(1).max(100).default(30).describe(toolConfig.parameters.find(p => p.name === 'perPage')?.techDescription || ''),
+            },
+            annotations: {readOnlyHint: true},
         },
         async ({owner, repository, state, includePRs, sort, direction, currentPage, perPage}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

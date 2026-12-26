@@ -7,10 +7,13 @@ import { apis, buildHeader } from "../../utils/apis";
 import { getGitHubAccessToken } from "../../services/OAuth";
 
 export const registerTool = (server: McpServer) => {
-    server.tool(
+    server.registerTool(
         tools.myGitHubAccount.name,
-        tools.myGitHubAccount.techDescription,
-        {},
+        {
+            description: tools.myGitHubAccount.techDescription,
+            inputSchema: {},
+            annotations: {readOnlyHint: true},
+        },
         async ({}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();
             if (!accessToken) return {content};

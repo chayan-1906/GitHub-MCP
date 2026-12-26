@@ -163,18 +163,21 @@ const formatBytes = (bytes: number): string => {
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.repositoryTree;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            branch: z.string().default('HEAD').describe(toolConfig.parameters.find(p => p.name === 'branch')?.techDescription || ''),
-            pattern: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'pattern')?.techDescription || ''),
-            fileType: z.enum(['files', 'directories']).optional().describe(toolConfig.parameters.find(p => p.name === 'fileType')?.techDescription || ''),
-            format: z.enum(['tree', 'simple-tree', 'detailed']).optional().default('tree').describe(toolConfig.parameters.find(p => p.name === 'format')?.techDescription || ''),
-            limit: z.number().optional().describe(toolConfig.parameters.find(p => p.name === 'limit')?.techDescription || ''),
-            offset: z.number().optional().describe(toolConfig.parameters.find(p => p.name === 'offset')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                branch: z.string().default('HEAD').describe(toolConfig.parameters.find(p => p.name === 'branch')?.techDescription || ''),
+                pattern: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'pattern')?.techDescription || ''),
+                fileType: z.enum(['files', 'directories']).optional().describe(toolConfig.parameters.find(p => p.name === 'fileType')?.techDescription || ''),
+                format: z.enum(['tree', 'simple-tree', 'detailed']).optional().default('tree').describe(toolConfig.parameters.find(p => p.name === 'format')?.techDescription || ''),
+                limit: z.number().optional().describe(toolConfig.parameters.find(p => p.name === 'limit')?.techDescription || ''),
+                offset: z.number().optional().describe(toolConfig.parameters.find(p => p.name === 'offset')?.techDescription || ''),
+            },
+            annotations: {readOnlyHint: true},
         },
         async ({owner, repository, branch, pattern, fileType, format = 'tree', limit, offset}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

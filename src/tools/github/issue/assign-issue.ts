@@ -22,14 +22,17 @@ const assignIssue = async (accessToken: string, owner: string, repository: strin
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.assignIssue;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            issueNumber: z.number().describe(toolConfig.parameters.find(p => p.name === 'issueNumber')?.techDescription || ''),
-            assignees: z.array(z.string()).nonempty().describe(toolConfig.parameters.find(p => p.name === 'assignees')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                issueNumber: z.number().describe(toolConfig.parameters.find(p => p.name === 'issueNumber')?.techDescription || ''),
+                assignees: z.array(z.string()).nonempty().describe(toolConfig.parameters.find(p => p.name === 'assignees')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: false},
         },
         async ({owner, repository, issueNumber, assignees}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

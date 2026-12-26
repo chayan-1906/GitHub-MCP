@@ -17,13 +17,16 @@ const renameRepository = async (accessToken: string, owner: string, oldName: str
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.renameRepository;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            oldName: z.string().describe(toolConfig.parameters.find(p => p.name === 'oldName')?.techDescription || ''),
-            newName: z.string().describe(toolConfig.parameters.find(p => p.name === 'newName')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                oldName: z.string().describe(toolConfig.parameters.find(p => p.name === 'oldName')?.techDescription || ''),
+                newName: z.string().describe(toolConfig.parameters.find(p => p.name === 'newName')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: true},
         },
         async ({owner, oldName, newName}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

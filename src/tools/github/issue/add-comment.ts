@@ -22,14 +22,17 @@ const addComment = async (accessToken: string, owner: string, repository: string
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.addComment;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            number: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'number')?.techDescription || ''),
-            body: z.string().min(1).describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                number: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'number')?.techDescription || ''),
+                body: z.string().min(1).describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: false},
         },
         async ({owner, repository, number, body}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

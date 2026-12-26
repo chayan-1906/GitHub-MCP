@@ -67,18 +67,21 @@ const commitRemoteFile = async (accessToken: string, owner: string, repository: 
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.commitRemoteFile;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            branch: z.string().describe(toolConfig.parameters.find(p => p.name === 'branch')?.techDescription || ''),
-            filePath: z.string().describe(toolConfig.parameters.find(p => p.name === 'filePath')?.techDescription || ''),
-            fileContent: z.string().describe(toolConfig.parameters.find(p => p.name === 'fileContent')?.techDescription || ''),
-            commitMessage: z.string().describe(toolConfig.parameters.find(p => p.name === 'commitMessage')?.techDescription || ''),
-            parentCommitSha: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'parentCommitSha')?.techDescription || ''),
-            baseTreeSha: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'baseTreeSha')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                branch: z.string().describe(toolConfig.parameters.find(p => p.name === 'branch')?.techDescription || ''),
+                filePath: z.string().describe(toolConfig.parameters.find(p => p.name === 'filePath')?.techDescription || ''),
+                fileContent: z.string().describe(toolConfig.parameters.find(p => p.name === 'fileContent')?.techDescription || ''),
+                commitMessage: z.string().describe(toolConfig.parameters.find(p => p.name === 'commitMessage')?.techDescription || ''),
+                parentCommitSha: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'parentCommitSha')?.techDescription || ''),
+                baseTreeSha: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'baseTreeSha')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: true},
         },
         async ({owner, repository, branch, parentCommitSha, baseTreeSha, filePath, fileContent, commitMessage}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

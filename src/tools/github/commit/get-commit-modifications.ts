@@ -18,13 +18,16 @@ const getCommitModifications = async (accessToken: string, owner: string, reposi
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.getCommitModifications;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            commitSha: z.string().describe(toolConfig.parameters.find(p => p.name === 'commitSha')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                commitSha: z.string().describe(toolConfig.parameters.find(p => p.name === 'commitSha')?.techDescription || ''),
+            },
+            annotations: {readOnlyHint: true},
         },
         async ({owner, repository, commitSha}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

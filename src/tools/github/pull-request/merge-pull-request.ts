@@ -71,16 +71,19 @@ const mergePullRequest = async (accessToken: string, owner: string, repository: 
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.mergePR;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
-            mergeMethod: z.enum(['merge', 'squash', 'rebase']).default('merge').describe(toolConfig.parameters.find(p => p.name === 'mergeMethod')?.techDescription || ''),
-            commitTitle: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'commitTitle')?.techDescription || ''),
-            commitMessage: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'commitMessage')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
+                mergeMethod: z.enum(['merge', 'squash', 'rebase']).default('merge').describe(toolConfig.parameters.find(p => p.name === 'mergeMethod')?.techDescription || ''),
+                commitTitle: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'commitTitle')?.techDescription || ''),
+                commitMessage: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'commitMessage')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: true},
         },
         async ({owner, repository, prNumber, mergeMethod, commitTitle, commitMessage}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

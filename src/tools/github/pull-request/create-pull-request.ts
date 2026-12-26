@@ -75,17 +75,20 @@ const createPullRequest = async (accessToken: string, owner: string, repository:
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.createPR;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            title: z.string().describe(toolConfig.parameters.find(p => p.name === 'title')?.techDescription || ''),
-            head: z.string().describe(toolConfig.parameters.find(p => p.name === 'head')?.techDescription || ''),
-            base: z.string().describe(toolConfig.parameters.find(p => p.name === 'base')?.techDescription || ''),
-            body: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
-            draft: z.boolean().optional().describe(toolConfig.parameters.find(p => p.name === 'draft')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                title: z.string().describe(toolConfig.parameters.find(p => p.name === 'title')?.techDescription || ''),
+                head: z.string().describe(toolConfig.parameters.find(p => p.name === 'head')?.techDescription || ''),
+                base: z.string().describe(toolConfig.parameters.find(p => p.name === 'base')?.techDescription || ''),
+                body: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
+                draft: z.boolean().optional().describe(toolConfig.parameters.find(p => p.name === 'draft')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: false},
         },
         async ({owner, repository, title, head, base, body, draft}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

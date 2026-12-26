@@ -23,15 +23,18 @@ const createBranch = async (accessToken: string, owner: string, repository: stri
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.createBranch;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            newBranch: z.string().describe(toolConfig.parameters.find(p => p.name === 'newBranch')?.techDescription || ''),
-            sha: z.string().describe(toolConfig.parameters.find(p => p.name === 'sha')?.techDescription || ''),
-            fromBranch: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'fromBranch')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                newBranch: z.string().describe(toolConfig.parameters.find(p => p.name === 'newBranch')?.techDescription || ''),
+                sha: z.string().describe(toolConfig.parameters.find(p => p.name === 'sha')?.techDescription || ''),
+                fromBranch: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'fromBranch')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: false},
         },
         async ({owner, repository, newBranch, sha, fromBranch}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();
