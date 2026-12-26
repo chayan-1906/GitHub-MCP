@@ -38,7 +38,7 @@ killPortOnLaunch(PORT).then(async () => {
     app.listen(PORT, async () => {
         await printInConsole(transport, `OAuth server running on http://localhost:${PORT}, started in ${Date.now() - startTime}ms`);
 
-        const {entry} = setEntry('') as any;
+        const {entry} = setEntry('', 'tsx') as any;
         await addOrUpdateMCPServer(serverName, entry);
         await startMcp();
         await printInConsole(transport, `All tools loaded in ${Date.now() - startTime}ms`);
