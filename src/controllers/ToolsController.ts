@@ -4,6 +4,11 @@ import { transport } from "../server";
 
 import { registerTool as myGitHubAccount } from '../tools/profile/my-github-account';
 
+import { registerTool as searchCode } from '../tools/github/search/search-code';
+import { registerTool as searchRepositories } from '../tools/github/search/search-repositories';
+import { registerTool as searchIssues } from '../tools/github/search/search-issues';
+import { registerTool as searchPRs } from '../tools/github/search/search-pull-requests';
+
 import { registerTool as listRepositories } from '../tools/github/repository/list-repositories';
 import { registerTool as getRepositoryDetails } from '../tools/github/repository/get-repository-details';
 import { registerTool as createRepository } from '../tools/github/repository/create-repository';
@@ -61,6 +66,11 @@ async function setupMcpTools(server: McpServer) {
     const start = Date.now();
 
     myGitHubAccount(server);
+
+    searchCode(server);
+    searchRepositories(server);
+    searchIssues(server);
+    searchPRs(server);
 
     listRepositories(server);
     getRepositoryDetails(server);

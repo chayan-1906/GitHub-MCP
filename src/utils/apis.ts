@@ -12,6 +12,14 @@ const apis = {
     myGitHubAccountApi: () => `${gitHubBaseUrl}/user`,
 
 
+    /** search */
+    // search code, repositories, or issues and pull requests
+    searchApi: (type: 'code' | 'repositories' | 'issues', query: string, perPage: number, currentPage: number, sort?: string) => {
+        const url = `${gitHubBaseUrl}/search/${type}?q=${encodeURIComponent(query)}&per_page=${perPage}&page=${currentPage}`;
+        return sort ? `${url}&sort=${sort}` : url;
+    },
+
+
     /** repositories */
     // list repositories in my github account
     listRepositoriesApi: (perPage: number, currentPage: number) => `${gitHubBaseUrl}/user/repos?affiliation=owner,collaborator,organization_member&per_page=${perPage}&page=${currentPage}`,

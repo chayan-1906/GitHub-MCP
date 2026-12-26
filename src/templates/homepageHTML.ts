@@ -265,6 +265,7 @@ export const generateHomepageHTML = (toolsByCategory: Record<string, ITool[]>, p
                 ${categories.map(category => {
         const categoryIcons = {
             'Profile': {icon: '👤', color: '#6f42c1'},
+            'Search': {icon: '🔍', color: '#f66a0a'},
             'Repositories': {icon: '📦', color: '#0366d6'},
             'Collaboration': {icon: '🤝', color: '#28a745'},
             'Branches': {icon: '🌿', color: '#28a745'},

@@ -10,6 +10,172 @@ const tools: TToolsMap = {
         parameters: [],
     },
 
+    /** search */
+    searchCode: {
+        name: 'search-code',
+        category: 'Search',
+        techDescription: 'Searches for words in code on GitHub, for example the name of a function, class or interface, and returns the files with the matching lines. It finds every place with these words, not only the definition. Only the default branch and files smaller than 384 KB are searched. Limited to 10 searches per minute',
+        userFriendlyDescription: 'Find a function, an interface or any word in code',
+        parameters: [
+            {
+                name: 'query',
+                techDescription: 'Words to search for. Can include GitHub code search filters such as language:typescript, path:src or filename:package.json, but needs at least one word',
+                userFriendlyDescription: 'What to search for',
+                optional: false,
+            },
+            {
+                name: 'owner',
+                techDescription: 'Search only in repositories of this GitHub username or organization. Leave it out to search all of GitHub',
+                userFriendlyDescription: 'Search only in this account (optional)',
+                optional: true,
+            },
+            {
+                name: 'repository',
+                techDescription: 'Search only in this GitHub Repository. Needs owner',
+                userFriendlyDescription: 'Search only in this repository (optional)',
+                optional: true,
+            },
+            {
+                name: 'perPage',
+                techDescription: 'Number of results per page (max: 100)',
+                userFriendlyDescription: 'Results per page',
+                optional: true,
+            },
+            {
+                name: 'currentPage',
+                techDescription: 'Page number of the results to fetch',
+                userFriendlyDescription: 'Page number',
+                optional: true,
+            },
+        ],
+    },
+    searchRepositories: {
+        name: 'search-repositories',
+        category: 'Search',
+        techDescription: 'Searches for repositories on GitHub by name, description, topic, language or stars',
+        userFriendlyDescription: 'Find repositories by name, topic or language',
+        parameters: [
+            {
+                name: 'query',
+                techDescription: 'Words to search for. Can include GitHub repository search filters such as language:typescript, topic:mcp, stars:>100 or in:readme',
+                userFriendlyDescription: 'What to search for',
+                optional: false,
+            },
+            {
+                name: 'owner',
+                techDescription: 'Search only in repositories of this GitHub username or organization. Leave it out to search all of GitHub',
+                userFriendlyDescription: 'Search only in this account (optional)',
+                optional: true,
+            },
+            {
+                name: 'sort',
+                techDescription: 'Sort by stars, forks or updated, highest or newest first. Leave it out for the best match',
+                userFriendlyDescription: 'Sort by (stars/forks/updated)',
+                optional: true,
+            },
+            {
+                name: 'perPage',
+                techDescription: 'Number of results per page (max: 100)',
+                userFriendlyDescription: 'Results per page',
+                optional: true,
+            },
+            {
+                name: 'currentPage',
+                techDescription: 'Page number of the results to fetch',
+                userFriendlyDescription: 'Page number',
+                optional: true,
+            },
+        ],
+    },
+    searchIssues: {
+        name: 'search-issues',
+        category: 'Search',
+        techDescription: 'Searches for issues on GitHub by words, author, label or state. For pull requests, use search-pull-requests',
+        userFriendlyDescription: 'Find issues by words, author, label or state',
+        parameters: [
+            {
+                name: 'query',
+                techDescription: 'Words to search for. Can include GitHub issue search filters such as is:open, author:username, assignee:username, label:bug or created:>2026-01-01',
+                userFriendlyDescription: 'What to search for',
+                optional: false,
+            },
+            {
+                name: 'owner',
+                techDescription: 'Search only in repositories of this GitHub username or organization. Leave it out to search all of GitHub',
+                userFriendlyDescription: 'Search only in this account (optional)',
+                optional: true,
+            },
+            {
+                name: 'repository',
+                techDescription: 'Search only in this GitHub Repository. Needs owner',
+                userFriendlyDescription: 'Search only in this repository (optional)',
+                optional: true,
+            },
+            {
+                name: 'sort',
+                techDescription: 'Sort by created, updated or comments, newest or highest first. Leave it out for the best match',
+                userFriendlyDescription: 'Sort by (created/updated/comments)',
+                optional: true,
+            },
+            {
+                name: 'perPage',
+                techDescription: 'Number of results per page (max: 100)',
+                userFriendlyDescription: 'Results per page',
+                optional: true,
+            },
+            {
+                name: 'currentPage',
+                techDescription: 'Page number of the results to fetch',
+                userFriendlyDescription: 'Page number',
+                optional: true,
+            },
+        ],
+    },
+    searchPRs: {
+        name: 'search-pull-requests',
+        category: 'Search',
+        techDescription: 'Searches for pull requests on GitHub by words, author, label or state. For issues, use search-issues',
+        userFriendlyDescription: 'Find pull requests by words, author, label or state',
+        parameters: [
+            {
+                name: 'query',
+                techDescription: 'Words to search for. Can include GitHub pull request search filters such as is:open, is:merged, author:username, review-requested:username, label:bug or base:master',
+                userFriendlyDescription: 'What to search for',
+                optional: false,
+            },
+            {
+                name: 'owner',
+                techDescription: 'Search only in repositories of this GitHub username or organization. Leave it out to search all of GitHub',
+                userFriendlyDescription: 'Search only in this account (optional)',
+                optional: true,
+            },
+            {
+                name: 'repository',
+                techDescription: 'Search only in this GitHub Repository. Needs owner',
+                userFriendlyDescription: 'Search only in this repository (optional)',
+                optional: true,
+            },
+            {
+                name: 'sort',
+                techDescription: 'Sort by created, updated or comments, newest or highest first. Leave it out for the best match',
+                userFriendlyDescription: 'Sort by (created/updated/comments)',
+                optional: true,
+            },
+            {
+                name: 'perPage',
+                techDescription: 'Number of results per page (max: 100)',
+                userFriendlyDescription: 'Results per page',
+                optional: true,
+            },
+            {
+                name: 'currentPage',
+                techDescription: 'Page number of the results to fetch',
+                userFriendlyDescription: 'Page number',
+                optional: true,
+            },
+        ],
+    },
+
     /** repositories */
     listRepositories: {
         name: 'list-repositories',
