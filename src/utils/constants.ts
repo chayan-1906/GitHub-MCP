@@ -1,6 +1,6 @@
-import { ToolsMap } from "mcp-utils/types/tool";
+import { TToolsMap } from "mcp-utils/types/tool";
 
-const tools: ToolsMap = {
+const tools: TToolsMap = {
     /** profile */
     myGitHubAccount: {
         name: 'my-github-account',
