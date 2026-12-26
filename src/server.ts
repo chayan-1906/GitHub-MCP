@@ -3,7 +3,7 @@ const startTime = Date.now();
 import express from 'express';
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { addOrUpdateMCPServer, freezePortOnQuit, killPortOnLaunch, printInConsole, setEntry } from "mcp-utils/utils";
+import { addOrUpdateMCPServer, freezePortOnQuit, printInConsole, sendError, setEntry } from "mcp-utils/utils";
 import { PORT } from "./config/config";
 import AuthRoutes from "./routes/AuthRoutes";
 import SystemRoutes from "./routes/SystemRoutes";
@@ -34,13 +34,42 @@ async function startMcp() {
     await server.connect(transport);
 }
 
-killPortOnLaunch(PORT).then(async () => {
-    app.listen(PORT, async () => {
-        await printInConsole(transport, `OAuth server running on http://localhost:${PORT}, started in ${Date.now() - startTime}ms`);
+// Several copies can run at the same time, one for each Claude app or window. Only one of them can use the port,
+// and only the login page and the homepage need it. The others keep checking, so one of them takes over when it is free
+let isPortMessageShown = false;
 
+function startLoginPage(): void {
+    app.listen(PORT, async (error?: Error) => {
+        if (!error) {
+            await printInConsole(transport, `Login page running on http://localhost:${PORT}, started in ${Date.now() - startTime}ms`);
+            return;
+        }
+
+        setTimeout(startLoginPage, 3000);
+        if (isPortMessageShown) return;
+        isPortMessageShown = true;
+        await printInConsole(transport, `Port ${PORT} is used by another copy or program, so http://localhost:${PORT} does not show this copy. The tools still work (${error.message})`);
+    });
+}
+
+async function addToClaudeDesktop(): Promise<void> {
+    try {
         const {entry} = setEntry('', 'tsx') as any;
         await addOrUpdateMCPServer(serverName, entry);
-        await startMcp();
-        await printInConsole(transport, `All tools loaded in ${Date.now() - startTime}ms`);
-    });
-});
+    } catch (error: any) {
+        // another copy may be saving the same file right now. the tools do not depend on it
+        sendError(transport, new Error(`Failed to update the Claude Desktop settings: ${error.message}`), 'update-claude-config');
+    }
+}
+
+async function startServer(): Promise<void> {
+    await startMcp();
+    // Claude closes stdin when it quits, so this copy has to stop too
+    process.stdin.on('end', () => process.exit(0));
+    await printInConsole(transport, `All tools loaded in ${Date.now() - startTime}ms`);
+
+    startLoginPage();
+    await addToClaudeDesktop();
+}
+
+startServer();
