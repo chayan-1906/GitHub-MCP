@@ -28,11 +28,7 @@ Download from [https://claude.ai/download](https://claude.ai/download)
 
 #### 2. Download the Executable:
 
-**macOS:**
-📦 [Download macOS Executable](https://github.com/chayan-1906/GitHub-MCP/releases/download/v1.3.0/github)
-
-**Windows:**
-📦 [Download Windows Executable](https://github.com/chayan-1906/GitHub-MCP/releases/download/v1.3.0/github.exe)
+> **The downloads have been removed for now.** A new version with a safer login is on the way. If you used an earlier version, you will need to log in with GitHub once more after updating.
 
 #### 3. Run the Executable:
 
