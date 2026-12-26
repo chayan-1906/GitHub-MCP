@@ -30,7 +30,7 @@ import { registerTool as listCommits } from '../tools/github/commit/list-commits
 import { registerTool as getCommitModifications } from '../tools/github/commit/get-commit-modifications';
 
 import { registerTool as getFileContent } from '../tools/github/get-file-content';
-import { registerTool as commitRemoteFile } from '../tools/github/commit-remote-file';
+import { registerTool as commitFiles } from '../tools/github/commit-files';
 
 import { registerTool as listIssues } from '../tools/github/issue/list-issues';
 import { registerTool as getIssueDetails } from '../tools/github/issue/get-issue-details';
@@ -93,7 +93,7 @@ async function setupMcpTools(server: McpServer) {
     getCommitModifications(server);
 
     getFileContent(server);
-    commitRemoteFile(server);
+    commitFiles(server);
 
     listIssues(server);
     getIssueDetails(server);

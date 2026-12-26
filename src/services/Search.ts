@@ -1,5 +1,6 @@
 import axios from "axios";
 import { apis, buildHeader } from "../utils/apis";
+import { getGitHubErrorMessage } from "../utils/errors";
 import { ISearchIssueItem, ISearchResponse } from "../types/search";
 
 // owner and repository limit the search to one account or one repository
@@ -20,10 +21,7 @@ const search = async <T>(accessToken: string, type: 'code' | 'repositories' | 'i
         });
         return data;
     } catch (error: any) {
-        // GitHub explains what is wrong with the search
-        const {message, errors} = error.response?.data || {};
-        const details: string = (errors || []).map((item: { message?: string }) => item.message).filter(Boolean).join('. ');
-        throw new Error([message || error.message, details].filter(Boolean).join(': '));
+        throw new Error(getGitHubErrorMessage(error));
     }
 }
 

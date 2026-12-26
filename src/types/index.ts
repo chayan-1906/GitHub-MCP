@@ -225,12 +225,6 @@ export interface IGitHubContent {
     _links: IGitHubContentLink;
 }
 
-// createBlobApi:: https://api.github.com/repos/owner/repo/git/blobs
-export interface IGitBlob {
-    sha: string;
-    url: string;
-}
-
 // createTreeApi:: https://api.github.com/repos/owner/repo/git/trees
 export interface IGitTree {
     sha: string;

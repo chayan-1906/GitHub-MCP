@@ -658,11 +658,11 @@ const tools: TToolsMap = {
             },
         ],
     },
-    commitRemoteFile: {
-        name: 'commit-remote-file',
+    commitFiles: {
+        name: 'commit-files',
         category: 'Files',
-        techDescription: 'Commits a file to a GitHub Repository using GitHub API. This does not use the local file system. • parentCommitSha & baseTreeSha: must be real SHAs. • If the repository is empty, omit these fields (don\'t pass 000…000).',
-        userFriendlyDescription: 'Create or update a file in a repository with a commit',
+        techDescription: 'Adds, changes and deletes one or more files on a branch of a GitHub repository in a single commit. All other files stay as they are. This does not use the local file system. The repository needs at least one commit',
+        userFriendlyDescription: 'Add, change or delete files in a repository with one commit',
         parameters: [
             {
                 name: 'owner',
@@ -678,20 +678,8 @@ const tools: TToolsMap = {
             },
             {
                 name: 'branch',
-                techDescription: 'Name of the branch where the file should be committed',
+                techDescription: 'Name of the existing branch to commit to',
                 userFriendlyDescription: 'Target branch name',
-                optional: false,
-            },
-            {
-                name: 'filePath',
-                techDescription: 'Path of the file (e.g., README.md or docs/info.txt)',
-                userFriendlyDescription: 'File path in repository',
-                optional: false,
-            },
-            {
-                name: 'fileContent',
-                techDescription: 'Content of the file',
-                userFriendlyDescription: 'File content',
                 optional: false,
             },
             {
@@ -701,15 +689,15 @@ const tools: TToolsMap = {
                 optional: false,
             },
             {
-                name: 'parentCommitSha',
-                techDescription: 'Latest commit SHA in branch (omit if repo empty)',
-                userFriendlyDescription: 'Parent commit SHA (optional)',
+                name: 'files',
+                techDescription: 'Text files to add or change. Each needs path (e.g., docs/info.txt) and content. The content replaces the whole file, so to change a file, read it first with get-file-content and send it back complete',
+                userFriendlyDescription: 'Files to add or change (path and content)',
                 optional: true,
             },
             {
-                name: 'baseTreeSha',
-                techDescription: 'Tree SHA of that commit (omit if repo empty)',
-                userFriendlyDescription: 'Base tree SHA (optional)',
+                name: 'deletedPaths',
+                techDescription: 'Paths of the files to delete (e.g., docs/old.txt). To delete a folder, list all files in it',
+                userFriendlyDescription: 'Files to delete',
                 optional: true,
             },
         ],

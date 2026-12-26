@@ -78,9 +78,6 @@ const apis = {
     // get file content
     getFileContentApi: (owner: string, repository: string, path: string, branch: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/contents/${encodeURIComponent(path)}?ref=${branch}`,
 
-    // commit remote file
-    createBlobApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/git/blobs`,
-
     // commit tree
     createTreeApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/git/trees`,
 
