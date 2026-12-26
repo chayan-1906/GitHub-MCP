@@ -104,6 +104,9 @@ const apis = {
     // get issue comments
     issueCommentsApi: (owner: string, repository: string, issueNumber: number, perPage: number, page: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/issues/${issueNumber}/comments?per_page=${perPage}&page=${page}`,
 
+    // add a comment to an issue or a pull request
+    addCommentApi: (owner: string, repository: string, issueNumber: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/issues/${issueNumber}/comments`,
+
     // create issue
     createIssueApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/issues`,
 
@@ -156,6 +159,12 @@ const apis = {
 
     // mark/submit pull request review
     markPullRequestReviewApi: (owner: string, repository: string, prNumber: number, reviewId: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/pulls/${prNumber}/reviews/${reviewId}/events`,
+
+    // get the comments on lines of code in a pull request
+    pullRequestCodeCommentsApi: (owner: string, repository: string, prNumber: number, perPage: number, page: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/pulls/${prNumber}/comments?per_page=${perPage}&page=${page}`,
+
+    // reply to a comment on a line of code in a pull request
+    replyToPullRequestCommentApi: (owner: string, repository: string, prNumber: number, commentId: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/pulls/${prNumber}/comments/${commentId}/replies`,
 
 
     /** releases */

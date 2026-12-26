@@ -870,6 +870,38 @@ const tools: TToolsMap = {
             },
         ],
     },
+    addComment: {
+        name: 'add-comment',
+        category: 'Issues',
+        techDescription: 'Adds a new comment to a GitHub issue or pull request. To answer a comment on a line of code in a pull request, use reply-to-pull-request-comment instead',
+        userFriendlyDescription: 'Write a comment on an issue or pull request',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'number',
+                techDescription: 'The issue number or pull request number to comment on',
+                userFriendlyDescription: 'Issue or pull request number',
+                optional: false,
+            },
+            {
+                name: 'body',
+                techDescription: 'The comment text. Supports GitHub Markdown',
+                userFriendlyDescription: 'Comment text',
+                optional: false,
+            },
+        ],
+    },
 
     /** pull requests */
     listAllPRs: {
@@ -1399,6 +1431,70 @@ const tools: TToolsMap = {
                 techDescription: 'Additional review comment text (optional for APPROVE, recommended for REQUEST_CHANGES and COMMENT)',
                 userFriendlyDescription: 'Additional review comment (optional)',
                 optional: true,
+            },
+        ],
+    },
+    getPRComments: {
+        name: 'get-pull-request-comments',
+        category: 'Pull Requests',
+        techDescription: 'Fetches all comments of a GitHub pull request: the normal conversation, and the comments on lines of code grouped by thread, with the file, the line and all replies. For the summary text of reviews, use get-pull-request-reviews',
+        userFriendlyDescription: 'Get all comments on a pull request, including comments on lines of code',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'prNumber',
+                techDescription: 'The pull request number to get the comments for',
+                userFriendlyDescription: 'Pull request number',
+                optional: false,
+            },
+        ],
+    },
+    replyToPRComment: {
+        name: 'reply-to-pull-request-comment',
+        category: 'Pull Requests',
+        techDescription: 'Replies to a comment on a line of code in a GitHub pull request, in the same thread. For a normal comment on a pull request, use add-comment instead',
+        userFriendlyDescription: 'Reply to a comment on a line of code in a pull request',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'prNumber',
+                techDescription: 'The pull request number that has the comment',
+                userFriendlyDescription: 'Pull request number',
+                optional: false,
+            },
+            {
+                name: 'threadId',
+                techDescription: 'The threadId to reply to (get this from codeThreads in get-pull-request-comments)',
+                userFriendlyDescription: 'Thread ID',
+                optional: false,
+            },
+            {
+                name: 'body',
+                techDescription: 'The reply text. Supports GitHub Markdown',
+                userFriendlyDescription: 'Reply text',
+                optional: false,
             },
         ],
     },

@@ -400,6 +400,25 @@ export interface IIssueComment {
     author_association: string;
 }
 
+// pullRequestCodeCommentsApi:: https://api.github.com/repos/owner/repo/pulls/1/comments
+// replyToPullRequestCommentApi:: https://api.github.com/repos/owner/repo/pulls/1/comments/1/replies
+export interface IPullRequestCodeComment {
+    id: number;
+    body: string;
+    // a deleted account has no user
+    user: IIssueUser | null;
+    created_at: string;
+    updated_at: string;
+    html_url: string;
+    path: string;
+    // null when the code has changed since the comment was written
+    line?: number | null;
+    original_line?: number | null;
+    diff_hunk: string;
+    // only replies have it. it is always the id of the first comment of the thread
+    in_reply_to_id?: number;
+}
+
 // listReleasesApi:: https://api.github.com/repos/owner/repo/releases
 // createReleaseApi:: https://api.github.com/repos/owner/repo/releases
 export interface IRelease {

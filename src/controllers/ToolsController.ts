@@ -34,6 +34,7 @@ import { registerTool as createIssue } from '../tools/github/issue/create-issue'
 import { registerTool as updateIssue } from '../tools/github/issue/update-issue';
 import { registerTool as updateIssueState } from '../tools/github/issue/update-issue-state';
 import { registerTool as assignIssue } from '../tools/github/issue/assign-issue';
+import { registerTool as addComment } from '../tools/github/issue/add-comment';
 
 import { registerTool as listPRs } from '../tools/github/pull-request/list-prs';
 import { registerTool as getPRDetails } from '../tools/github/pull-request/get-pull-request-details';
@@ -48,6 +49,8 @@ import { registerTool as createPRReview } from '../tools/github/pull-request/cre
 import { registerTool as requestPRReview } from '../tools/github/pull-request/request-pull-request-review';
 import { registerTool as dismissPRReview } from '../tools/github/pull-request/dismiss-pull-request-review';
 import { registerTool as markPRForPRReview } from '../tools/github/pull-request/mark-pull-request-review';
+import { registerTool as getPRComments } from '../tools/github/pull-request/get-pull-request-comments';
+import { registerTool as replyToPRComment } from '../tools/github/pull-request/reply-to-pull-request-comment';
 
 import { registerTool as listReleases } from '../tools/github/release/list-releases';
 import { registerTool as createRelease } from '../tools/github/release/create-release';
@@ -89,6 +92,7 @@ async function setupMcpTools(server: McpServer) {
     updateIssue(server);
     updateIssueState(server);
     assignIssue(server);
+    addComment(server);
 
     listPRs(server);
     getPRDetails(server);
@@ -103,6 +107,8 @@ async function setupMcpTools(server: McpServer) {
     requestPRReview(server);
     dismissPRReview(server);
     markPRForPRReview(server);
+    getPRComments(server);
+    replyToPRComment(server);
 
     listReleases(server);
     createRelease(server);
