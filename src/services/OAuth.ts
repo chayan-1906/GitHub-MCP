@@ -1,205 +1,135 @@
+import os from "os";
 import path from "path";
 import axios from "axios";
 import fs from "fs/promises";
 import { v4 as uuidv4 } from "uuid";
-import { connect, decryptToken, encryptToken, getClaudeConfigDir, printInConsole, sendError } from "mcp-utils/utils";
+import { printInConsole, sendError } from "mcp-utils/utils";
 import { transport } from "../server";
+import { apis, buildHeader } from "../utils/apis";
 import { constants } from "../utils/constants";
-import { DB_NAME, MONGODB_URI, PORT, TOKEN_SECRET } from "../config/config";
+import { CLIENT_ID, PORT } from "../config/config";
+import { IAccessTokenResponse, IDeviceCodeResponse, IDeviceLogin, ISavedLogin } from "../types/auth";
 
-export async function saveGitHubToken(githubId: number, username: string, token: string) {
-    const db = await connect(transport, MONGODB_URI, DB_NAME);
-    if (!db) {
-        sendError(transport, new Error('Failed to connect to database'), 'db-connection');
-        return;
-    }
+const loginFilePath: string = path.join(os.homedir(), constants.loginFolder, constants.loginFile);
 
-    const collection = db.collection('user_tokens');
-    const encrypted = encryptToken(TOKEN_SECRET, token);
+// GitHub explains what went wrong in the body of a 4xx response, so only 5xx should throw
+const gitHubLoginConfig = {
+    headers: {Accept: 'application/json'},
+    validateStatus: (status: number): boolean => status < 500,
+};
 
-    await collection.updateOne(
-        {githubId},
-        {
-            $set: {
-                username,
-                updatedAt: new Date(),
-            },
-            $push: {
-                tokens: {
-                    $each: [{value: encrypted, createdAt: new Date()}],
-                    $slice: -4,
-                } as any,
-            } as any,
-        },
-        {upsert: true},
-    );
+// only the latest login page counts. opening a new one replaces the older one
+let currentLogin: IDeviceLogin | null = null;
+
+const sleep = (seconds: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+
+const saveLogin = async (accessToken: string): Promise<void> => {
+    const {data} = await axios.get<{ id: number; login: string }>(apis.myGitHubAccountApi(), buildHeader(accessToken));
+    const savedLogin: ISavedLogin = {accessToken, githubId: data.id, username: data.login};
+
+    // only the user of this computer can open the folder and the file
+    await fs.mkdir(path.dirname(loginFilePath), {recursive: true, mode: 0o700});
+    await fs.writeFile(loginFilePath, JSON.stringify(savedLogin, null, 2), {encoding: 'utf8', mode: 0o600});
+    await printInConsole(transport, `Logged in as ${savedLogin.username}`);
 }
 
-export async function getDetailsFromSessionToken() {
-    const {sessionToken} = (await getSessionTokenFromSessionFile()) || {};
-
-    const db = await connect(transport, MONGODB_URI, DB_NAME);
-    if (!db) {
-        sendError(transport, new Error('Failed to connect to database'), 'db-connection');
-        return {
-            response: {
-                content: [{
-                    type: 'text',
-                    text: `Database connection failed, please try again later ❌`,
-                }],
-            },
-        };
-    }
-
-    const sessions = db.collection('sessions');
-    const session = await sessions.findOne(
-        {'sessions.value': sessionToken},
-        {projection: {username: 1}},
-    );
-
-    if (!session?.username) {
-        return {
-            response: {
-                content: [{
-                    type: 'text',
-                    text: `Session not found or expired, please authenticate again at "http://localhost:${PORT}/auth" 🔑`,
-                }],
-            },
-        };
-    }
-
+const getSavedLogin = async (): Promise<ISavedLogin | null> => {
     try {
-        const {data} = await axios.get(`https://api.github.com/users/${session.username}`);
-        return {
-            response: {
-                content: [{
-                    type: 'object',
-                    data,
-                }],
-            },
-        };
+        return JSON.parse(await fs.readFile(loginFilePath, 'utf8')) as ISavedLogin;
     } catch (error: any) {
-        await printInConsole(transport, `Error fetching GitHub user: ${error.message}`);
-        return {
-            response: {
-                content: [{
-                    type: 'text',
-                    text: 'Failed to fetch user details from GitHub ❌'
-                }],
-            },
-        };
-    }
-}
-
-export async function generateAndSaveSessionToken(githubId: string, username: string): Promise<string> {
-    const sessionToken = uuidv4();
-    const db = await connect(transport, MONGODB_URI, DB_NAME);
-    if (!db) {
-        sendError(transport, new Error('Failed to connect to database'), 'db-connection');
-        return sessionToken;
-    }
-
-    const collection = db.collection('sessions');
-
-    await collection.updateOne(
-        {githubId},
-        {
-            $set: {username, updatedAt: new Date()},
-            $push: {
-                sessions: {
-                    $each: [{value: sessionToken, createdAt: new Date()}],
-                    $slice: -4,
-                } as any,
-            } as any,
-        },
-        {upsert: true},
-    );
-
-    return sessionToken;
-}
-
-export async function createClaudeFileAndStoreSession(sessionToken: string, githubId: string, username: string) {
-    const claudeDir = getClaudeConfigDir();
-    const tokenFilePath = path.join(claudeDir, constants.sessionTokenFile);
-    await printInConsole(transport, `tokenFilePath: ${tokenFilePath}`);
-    await fs.mkdir(path.dirname(tokenFilePath), {recursive: true});
-    await printInConsole(transport, `${claudeDir} folder created`);
-    await fs.writeFile(tokenFilePath, JSON.stringify({sessionToken, githubId, username}, null, 2), 'utf8');
-    await printInConsole(transport, `session token has been added/updated in ${constants.sessionTokenFile}`);
-}
-
-export async function getSessionTokenFromSessionFile() {
-    const filePath = path.join(getClaudeConfigDir(), constants.sessionTokenFile);
-
-    try {
-        const content = await fs.readFile(filePath, 'utf8');
-        const data = JSON.parse(content);
-        await printInConsole(transport, `data in OAuth.ts > getSessionTokenFromSessionFile: ${JSON.stringify(data, null, 2)}`);
-        if (!content) {
-            await printInConsole(transport, 'No content in OAuth.ts > getSessionTokenFromSessionFile');
-            return {
-                content: [
-                    {
-                        type: 'text',
-                        text: `Please authenticate first in this link "http://localhost:${PORT}/auth" 🔑`,
-                    },
-                ],
-            };
-        }
-        const {sessionToken, username} = data;
-        await printInConsole(transport, `sessionToken, username in getUsernameFromSessionToken: ${sessionToken} ${username}`);
-        return {sessionToken, username};
-    } catch (error) {
+        // no file means the user has not logged in yet
+        if (error.code !== 'ENOENT') sendError(transport, new Error(`Failed to read the saved login: ${error.message}`), 'read-login');
         return null;
     }
 }
 
-export async function getGitHubAccessToken() {
-    const db = await connect(transport, MONGODB_URI, DB_NAME);
-    if (!db) {
-        sendError(transport, new Error('Failed to connect to database'), 'db-connection');
-        return {
-            accessToken: null,
-            response: {
-                content: [
-                    {
-                        type: 'text' as const,
-                        text: `Database connection failed, please try again later ❌`,
-                    },
-                ],
-            },
-        };
+const failLogin = (login: IDeviceLogin, message: string): void => {
+    login.status = 'failed';
+    login.message = message;
+}
+
+// asks GitHub again and again until the user approves, cancels, or the code expires
+const waitForApproval = async (login: IDeviceLogin): Promise<void> => {
+    let interval: number = login.interval;
+
+    while (Date.now() < login.expiresAt) {
+        await sleep(interval);
+        if (currentLogin !== login) return;
+
+        let data: IAccessTokenResponse;
+        try {
+            const response = await axios.post<IAccessTokenResponse>(
+                apis.accessTokenApi(),
+                {
+                    client_id: CLIENT_ID,
+                    device_code: login.deviceCode,
+                    grant_type: 'urn:ietf:params:oauth:grant-type:device_code',
+                },
+                gitHubLoginConfig,
+            );
+            data = response.data;
+        } catch (error: any) {
+            // the internet may be down for a moment, so keep trying until the code expires
+            sendError(transport, new Error(`Failed to check the login: ${error.message}`), 'github-login');
+            continue;
+        }
+
+        if (data.access_token) {
+            await saveLogin(data.access_token);
+            login.status = 'success';
+            return;
+        }
+
+        if (data.error === 'authorization_pending') continue;
+        if (data.error === 'slow_down') {
+            interval = data.interval || interval + 5;
+            continue;
+        }
+        if (data.error === 'access_denied') return failLogin(login, 'You cancelled the login on GitHub.');
+        if (data.error === 'expired_token') break;
+        return failLogin(login, data.error_description || 'GitHub did not accept the login.');
     }
 
-    const {sessionToken} = await getSessionTokenFromSessionFile() || {};
-    const sessions = db.collection('sessions');
-    const session = await sessions.findOne(
-        {'sessions.value': sessionToken},
-        {projection: {username: 1, githubId: 1}},
-    );
-    await printInConsole(transport, `session in getGitHubAccessToken: ${JSON.stringify(session)}`);
+    failLogin(login, 'The code has expired.');
+}
 
-    if (!session?.username) {
-        return {
-            accessToken: null,
-            response: {
-                content: [
-                    {
-                        type: 'text' as const,
-                        text: `Session not found or expired, please authenticate again in this link "http://localhost:${PORT}/auth" 🔑`,
-                    },
-                ],
-            },
-        };
-    }
-
-    // const record = await db.collection('user_tokens').findOne({githubId: session.githubId});
-    const record = await db.collection('user_tokens').findOne(
-        {githubId: Number(session.githubId)},
-        {projection: {tokens: {$slice: -1}}},   // -1 ⇒ latest only; drop if you want all
+const startDeviceLogin = async (): Promise<IDeviceLogin> => {
+    const {data} = await axios.post<IDeviceCodeResponse>(
+        apis.deviceCodeApi(),
+        {client_id: CLIENT_ID, scope: constants.gitHubPermissions},
+        gitHubLoginConfig,
     );
-    await printInConsole(transport, `record in getGitHubAccessToken: ${JSON.stringify(record)}`);
-    if (!record || !record.tokens || record.tokens.length === 0) {
+    if (!data.device_code) throw new Error(data.error_description || data.error || 'GitHub did not send a code');
+
+    const login: IDeviceLogin = {
+        id: uuidv4(),
+        deviceCode: data.device_code,
+        userCode: data.user_code,
+        verificationUri: data.verification_uri,
+        interval: data.interval,
+        expiresAt: Date.now() + data.expires_in * 1000,
+        status: 'waiting',
+        message: '',
+    };
+    currentLogin = login;
+
+    waitForApproval(login).catch((error: any) => {
+        sendError(transport, new Error(`Failed to finish the login: ${error.message}`), 'github-login');
+        failLogin(login, 'GitHub approved the login, but it could not be saved on this computer.');
+    });
+
+    return login;
+}
+
+const getDeviceLoginStatus = (loginId: string): Pick<IDeviceLogin, 'status' | 'message'> => {
+    if (currentLogin?.id !== loginId) return {status: 'failed', message: 'This login page is no longer active.'};
+    return {status: currentLogin.status, message: currentLogin.message};
+}
+
+const getGitHubAccessToken = async () => {
+    const savedLogin: ISavedLogin | null = await getSavedLogin();
+
+    if (!savedLogin?.accessToken) {
         return {
             accessToken: null,
             response: {
@@ -213,9 +143,8 @@ export async function getGitHubAccessToken() {
         };
     }
 
-    const latestToken = record.tokens[0];
     return {
-        accessToken: decryptToken(TOKEN_SECRET, latestToken.value),
+        accessToken: savedLogin.accessToken,
         response: {
             content: [
                 {
@@ -226,3 +155,5 @@ export async function getGitHubAccessToken() {
         },
     };
 }
+
+export { startDeviceLogin, getDeviceLoginStatus, getSavedLogin, getGitHubAccessToken };

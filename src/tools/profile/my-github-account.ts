@@ -1,9 +1,10 @@
+import axios from "axios";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../../server";
-import { PORT } from "../../config/config";
 import { tools } from "../../utils/constants";
-import { getDetailsFromSessionToken, getSessionTokenFromSessionFile } from "../../services/OAuth";
+import { apis, buildHeader } from "../../utils/apis";
+import { getGitHubAccessToken } from "../../services/OAuth";
 
 export const registerTool = (server: McpServer) => {
     server.tool(
@@ -11,21 +12,12 @@ export const registerTool = (server: McpServer) => {
         tools.myGitHubAccount.techDescription,
         {},
         async ({}) => {
-            const {sessionToken} = await getSessionTokenFromSessionFile() || {};
-            if (!sessionToken) {
-                return {
-                    content: [
-                        {
-                            type: 'text',
-                            text: `Please authenticate first in this link "http://localhost:${PORT}/auth". 🔑`,
-                        },
-                    ],
-                };
-            }
-
-            const myGitHubDetails = await getDetailsFromSessionToken();
+            const {accessToken, response: {content}} = await getGitHubAccessToken();
+            if (!accessToken) return {content};
 
             try {
+                const {data: myGitHubDetails} = await axios.get(apis.myGitHubAccountApi(), buildHeader(accessToken));
+
                 return {
                     content: [
                         {

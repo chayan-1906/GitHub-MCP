@@ -94,30 +94,6 @@ export const successHtml = `
 			font-weight: 500;
 		}
 
-		.token {
-			background: #f1f5f9;
-			border: 2px dashed #cbd5e1;
-			padding: 1rem;
-			border-radius: 8px;
-			font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
-			font-size: 0.85rem;
-			word-wrap: break-word;
-			color: #475569;
-			margin-top: 0.5rem;
-			position: relative;
-			overflow: hidden;
-		}
-
-		.token::before {
-			content: '';
-			position: absolute;
-			top: 0;
-			left: 0;
-			right: 0;
-			height: 3px;
-			background: linear-gradient(90deg, #10B981, #059669, #047857);
-		}
-
 		.instruction {
 			background: #eff6ff;
 			border: 1px solid #dbeafe;
@@ -193,10 +169,6 @@ export const successHtml = `
 				</span>
 				<span class="info-value">{{username}}</span>
 			</div>
-			<div class="info-row">
-				<span class="info-label">Session Token:</span>
-			</div>
-			<div class="token">{{token}}</div>
 		</div>
 
 		<div class="instruction">

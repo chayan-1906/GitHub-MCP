@@ -1583,7 +1583,10 @@ const tools: ToolsMap = {
 };
 
 const constants = {
-    sessionTokenFile: 'github_session.json',
+    loginFolder: '.github-mcp',
+    loginFile: 'auth.json',
+    // when a new tool needs another permission, add it here. users then have to log in once more
+    gitHubPermissions: 'repo delete_repo read:user read:org',
     fsConfigFile: 'file_system_config.json',
 };
 

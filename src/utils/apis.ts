@@ -1,6 +1,17 @@
 const gitHubBaseUrl = 'https://api.github.com';
 
 const apis = {
+    /** authentication */
+    // get the code the user types on GitHub
+    deviceCodeApi: () => 'https://github.com/login/device/code',
+
+    // get the access token once the user has approved
+    accessTokenApi: () => 'https://github.com/login/oauth/access_token',
+
+    // get my github account
+    myGitHubAccountApi: () => `${gitHubBaseUrl}/user`,
+
+
     /** repositories */
     // list repositories in my github account
     listRepositoriesApi: (perPage: number, currentPage: number) => `${gitHubBaseUrl}/user/repos?affiliation=owner,collaborator,organization_member&per_page=${perPage}&page=${currentPage}`,

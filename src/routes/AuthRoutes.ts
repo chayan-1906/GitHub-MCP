@@ -1,71 +1,43 @@
-import axios from "axios";
-import { Request, Response, Router } from 'express';
+import { Request, Response, Router } from "express";
 import { sendError } from "mcp-utils/utils";
 import { transport } from "../server";
+import { IDeviceLogin, ISavedLogin } from "../types/auth";
 import { successHtml } from "../templates/successHTML";
-import { CLIENT_ID, CLIENT_SECRET } from "../config/config";
-import { createClaudeFileAndStoreSession, generateAndSaveSessionToken, saveGitHubToken } from "../services/OAuth";
+import { deviceLoginHtml } from "../templates/deviceLoginHTML";
+import { getDeviceLoginStatus, getSavedLogin, startDeviceLogin } from "../services/OAuth";
 
 const router = Router();
 
-router.get('/', async (req: Request, res: Response) => {
-    const redirectURL = `https://github.com/login/oauth/authorize?client_id=${CLIENT_ID}&scope=repo,delete_repo,user,read:org,write:org,admin:org`;
-    res.redirect(redirectURL);
-});
-
-router.get('/github/oauth/callback', async (req: Request, res: Response): Promise<void> => {
-    const code = req.query.code as string;
-    if (!code) {
-        res.status(400).send('No code provided');
-        return;
-    }
-
+// shows the code the user has to enter on GitHub
+router.get('/', async (req: Request, res: Response): Promise<void> => {
     try {
-        // Step 1: Exchange code for access token
-        const tokenResponse = await axios.post('https://github.com/login/oauth/access_token',
-            {
-                client_id: CLIENT_ID,
-                client_secret: CLIENT_SECRET,
-                code,
-            },
-            {headers: {Accept: 'application/json'}},
-        );
+        const login: IDeviceLogin = await startDeviceLogin();
 
-        const {access_token: accessToken} = tokenResponse.data;
-        if (!accessToken) {
-            res.status(500).send('Access token not received');
-            return;
-        }
-
-        // Step 2: Get user info from GitHub
-        const userResponse = await axios.get('https://api.github.com/user', {
-            headers: {Authorization: `Bearer ${accessToken}`},
-        });
-
-        const {id: githubId, login: username} = userResponse.data;
-        if (!githubId || !username) {
-            res.status(500).send('Failed to get user info');
-            return;
-        }
-
-        // Step 3: Save tokens object in DB
-        await saveGitHubToken(githubId, username, accessToken);
-
-        // Step 4: Generate and save a session token
-        const sessionToken = await generateAndSaveSessionToken(githubId, username);
-
-        // Step 5: Save session token locally (Claude-compatible)
-        await createClaudeFileAndStoreSession(sessionToken, githubId, username);
-
-        const filledHtml = successHtml
-            .replace('{{username}}', username)
-            .replace('{{token}}', sessionToken);
+        const filledHtml = deviceLoginHtml
+            .replace('{{userCode}}', login.userCode)
+            .replace('{{verificationUri}}', login.verificationUri)
+            .replace('{{loginId}}', login.id);
 
         res.send(filledHtml);
     } catch (error: any) {
-        sendError(transport, error instanceof Error ? error : new Error(`GitHub OAuth error: ${error.message}`), 'github-oauth');
-        res.status(500).send(`GitHub authentication failed: ${JSON.stringify(error)}`);
+        sendError(transport, new Error(`GitHub login error: ${error.message}`), 'github-login');
+        res.status(500).send(`GitHub authentication failed: ${error.message}`);
     }
+});
+
+// the login page asks this every 2 seconds
+router.get('/status/:loginId', (req: Request<{ loginId: string }>, res: Response): void => {
+    res.json(getDeviceLoginStatus(req.params.loginId));
+});
+
+router.get('/success', async (req: Request, res: Response): Promise<void> => {
+    const savedLogin: ISavedLogin | null = await getSavedLogin();
+    if (!savedLogin) {
+        res.redirect('/auth');
+        return;
+    }
+
+    res.send(successHtml.replace('{{username}}', savedLogin.username));
 });
 
 export default router;
