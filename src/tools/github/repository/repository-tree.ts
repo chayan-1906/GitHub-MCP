@@ -169,7 +169,7 @@ export const registerTool = (server: McpServer) => {
         {
             owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
             repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            branch: z.string().describe(toolConfig.parameters.find(p => p.name === 'branch')?.techDescription || ''),
+            branch: z.string().default('HEAD').describe(toolConfig.parameters.find(p => p.name === 'branch')?.techDescription || ''),
             pattern: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'pattern')?.techDescription || ''),
             fileType: z.enum(['files', 'directories']).optional().describe(toolConfig.parameters.find(p => p.name === 'fileType')?.techDescription || ''),
             format: z.enum(['tree', 'simple-tree', 'detailed']).optional().default('tree').describe(toolConfig.parameters.find(p => p.name === 'format')?.techDescription || ''),

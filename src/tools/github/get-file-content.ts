@@ -27,7 +27,7 @@ export const registerTool = (server: McpServer) => {
             owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
             repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
             filePath: z.string().describe(toolConfig.parameters.find(p => p.name === 'filePath')?.techDescription || ''),
-            branch: z.string().describe(toolConfig.parameters.find(p => p.name === 'branch')?.techDescription || ''),
+            branch: z.string().default('HEAD').describe(toolConfig.parameters.find(p => p.name === 'branch')?.techDescription || ''),
         },
         async ({owner, repository, filePath, branch}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

@@ -6,6 +6,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { addOrUpdateMCPServer, freezePortOnQuit, printInConsole, sendError, setEntry } from "mcp-utils/utils";
 import { PORT } from "./config/config";
 import AuthRoutes from "./routes/AuthRoutes";
+import { constants } from "./utils/constants";
 import SystemRoutes from "./routes/SystemRoutes";
 import { setupMcpTools } from "./controllers/ToolsController";
 
@@ -17,10 +18,13 @@ app.use('/', SystemRoutes);
 app.use('/auth', AuthRoutes);
 
 // Create an MCP server
-const server = new McpServer({
-    name: 'GitHub',
-    version: '2.0.0',
-});
+const server = new McpServer(
+    {
+        name: 'GitHub',
+        version: '2.1.0',
+    },
+    {instructions: constants.serverInstructions},
+);
 
 freezePortOnQuit();
 

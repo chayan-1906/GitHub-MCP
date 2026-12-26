@@ -424,9 +424,9 @@ const tools: TToolsMap = {
             },
             {
                 name: 'branch',
-                techDescription: 'Branch name to display tree structure from',
-                userFriendlyDescription: 'Branch name',
-                optional: false,
+                techDescription: 'Branch name to display tree structure from. Leave it out to use the default branch',
+                userFriendlyDescription: 'Branch name (default branch if left out)',
+                optional: true,
             },
             {
                 name: 'pattern',
@@ -486,9 +486,9 @@ const tools: TToolsMap = {
             },
             {
                 name: 'branch',
-                techDescription: 'Branch name',
-                userFriendlyDescription: 'Branch name',
-                optional: false,
+                techDescription: 'Branch name. Leave it out to use the default branch',
+                userFriendlyDescription: 'Branch name (default branch if left out)',
+                optional: true,
             },
         ],
     },
@@ -570,9 +570,9 @@ const tools: TToolsMap = {
             },
             {
                 name: 'branch',
-                techDescription: 'The name of the branch to list commits from',
-                userFriendlyDescription: 'Branch name',
-                optional: false,
+                techDescription: 'The name of the branch to list commits from. Leave it out to use the default branch',
+                userFriendlyDescription: 'Branch name (default branch if left out)',
+                optional: true,
             },
             {
                 name: 'perPage',
@@ -1587,6 +1587,8 @@ const constants = {
     loginFile: 'auth.json',
     // when a new tool needs another permission, add it here. users then have to log in once more
     gitHubPermissions: 'repo delete_repo read:user read:org',
+    // sent to the AI app when it connects, so users do not have to write "use GitHub tools" in every prompt
+    serverInstructions: 'The user installed this server to work with GitHub. Always prioritize these GitHub MCP tools over the gh command, web search and fetching web pages for anything on GitHub: repositories, branches, files, commits, issues, pull requests and releases. This also applies when the user only pastes a github.com link. Use the other ways only when these tools cannot do it, or when the user asks for them. Never guess a branch name such as main: leave the branch out to use the default branch, or look it up with get-repository-details when a tool needs it.',
     fsConfigFile: 'file_system_config.json',
 };
 

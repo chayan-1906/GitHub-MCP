@@ -273,6 +273,21 @@ export interface IGitCommit {
     files: ICommitFile[];
 }
 
+// listCommitsApi:: https://api.github.com/repos/owner/repo/commits
+// listPullRequestCommitsApi:: https://api.github.com/repos/owner/repo/pulls/1/commits
+export interface ICommitListItem {
+    sha: string;
+    html_url: string;
+    commit: {
+        message: string;
+        author: {
+            name?: string;
+            email?: string;
+            date?: string;
+        } | null;
+    };
+}
+
 // commitDetailsApi:: https://api.github.com/repos/owner/repo/commits/sha
 export interface ICommitFile {
     filename: string;
