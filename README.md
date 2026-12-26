@@ -1,18 +1,16 @@
 # 🐙 GitHub MCP Server
 
-[![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](https://github.com/chayan-1906/GitHub-MCP)
-[![Node.js](https://img.shields.io/badge/node.js-16.x+-green.svg)](https://nodejs.org/)
-[![TypeScript](https://img.shields.io/badge/typescript-5.9.2-blue.svg)](https://www.typescriptlang.org/)
-[![Express](https://img.shields.io/badge/express-5.1.0-black.svg)](https://expressjs.com/)
-[![MongoDB](https://img.shields.io/badge/mongodb-6.19.0-green.svg)](https://www.mongodb.com/)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/chayan-1906/GitHub-MCP)
+[![Node.js](https://img.shields.io/badge/node.js-22.24+-green.svg)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/typescript-7.1.2-blue.svg)](https://www.typescriptlang.org/)
+[![Express](https://img.shields.io/badge/express-5.3.0-black.svg)](https://expressjs.com/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![MCP](https://img.shields.io/badge/model_context_protocol-compliant-purple.svg)](https://modelcontextprotocol.io/)
 [![GitHub OAuth](https://img.shields.io/badge/github-oauth-black.svg)](https://docs.github.com/en/developers/apps/building-oauth-apps)
 
 An MCP-compliant server built with TypeScript to extend Claude and other AI agents with superpowers for GitHub
 Repositories, Branches, Commits, Issues, Pull Requests, Releases, and Actions. Pre-built executables available for
-macOS, Windows, and
-Linux for easy end-user installation without Node.js dependencies.
+macOS and Windows for easy end-user installation without Node.js dependencies.
 
 ---
 
@@ -22,15 +20,19 @@ Linux for easy end-user installation without Node.js dependencies.
 
 ### Option 1: Use Pre-built Package
 
-#### 1. Install Claude Desktop:
+The executable works with [Claude Desktop](https://claude.ai/download) and [Claude Code](https://claude.com/claude-code).
 
-Download from [https://claude.ai/download](https://claude.ai/download)
+> **Updating from v1.x?** Quit all Claude apps before you start the new version, then log in with GitHub once more.
 
-#### 2. Download the Executable:
+#### 1. Download the Executable:
 
-> **The downloads have been removed for now.** A new version with a safer login is on the way. If you used an earlier version, you will need to log in with GitHub once more after updating.
+**macOS (Apple silicon):**
+📦 [Download macOS Executable](https://github.com/chayan-1906/GitHub-MCP/releases/download/v2.0.0/github)
 
-#### 3. Run the Executable:
+**Windows:**
+📦 [Download Windows Executable](https://github.com/chayan-1906/GitHub-MCP/releases/download/v2.0.0/github.exe)
+
+#### 2. Run the Executable:
 
 - **For macOS users**:
   ```bash
@@ -40,29 +42,38 @@ Download from [https://claude.ai/download](https://claude.ai/download)
 - **For Windows users**:
   Double-click the file, or run via terminal: `.\github.exe`
 
+#### 3. 🔑 Log in with GitHub
+
+1. Open **http://localhost:20253/auth**
+2. Copy the code and enter it on GitHub
+3. Approve the access
+
+You only need to do this once. Your login is saved on your own computer, in the `.github-mcp` folder in your home folder, and is sent only to GitHub.
+
+#### 4. Connect it to Claude
+
+- **Claude Desktop**: The executable adds itself when you run it. Quit Claude Desktop and open it again
+- **Claude Code**: Run this once, with the full path to your executable:
+  ```bash
+  claude mcp add --scope user github -- /full/path/to/github
+  ```
+
+You can now stop the executable you started in Step 2. Claude starts it by itself, and you can use Claude Desktop and several Claude Code windows at the same time.
+
 **Note**:
 
-1. No need to run the executable repeatedly
-2. Do NOT delete the executable after running
-3. If you rename, move, or modify the executable, you must run it again (Step 3) to restart it properly
+1. Do NOT delete the executable
+2. If you rename or move the executable, run it again (Step 2) for Claude Desktop. For Claude Code, run `claude mcp remove --scope user github`, then add it again with the new path
 
-#### 4. 🌐 Explore Available Tools (Optional)
+#### 5. 🌐 Explore Available Tools (Optional)
 
-Visit the homepage to browse all available tools:
+Visit the homepage to browse all available tools while Claude or the executable is running:
 
 - **Homepage**: **http://localhost:20253/**
-- See all 44+ GitHub tools with user-friendly descriptions
+- See all 44 GitHub tools with user-friendly descriptions
 - Great for understanding what the server can do
 
-#### 5. (Optional) Stop the Server:
-
-You can stop the server if needed (launching Claude will automatically stop the currently running instance/port)
-
-#### 6. Launch Claude Desktop
-
-Start Claude Desktop application
-
-#### 7. Start Asking Tasks:
+#### 6. Start Asking Tasks:
 
 Claude will now recognize the available tools with descriptions
 
@@ -84,57 +95,27 @@ cd GitHub-MCP
 npm install
 ```
 
-#### 3. 🔧 Setup Configuration
+You need Node.js 22.24 or newer. There is nothing to configure: no database and no secret.
 
-Configure your credentials in `src/config/config.ts`:
-
-```typescript
-export const PORT = 20253
-export const DB_NAME = "github";
-export const CLIENT_ID = "your_github_client_id"
-export const CLIENT_SECRET = "your_github_client_secret"
-export const GITHUB_CALLBACK_URL = `http://localhost:${PORT}/github/oauth/callback`
-export const MONGODB_URI = "your_mongodb_connection_string"
-export const TOKEN_SECRET = "your_token_secret"
-```
-
-Replace placeholder values with your actual GitHub OAuth app credentials and MongoDB connection string.
-
-**Generate a secure token secret:**
-
-```bash
-openssl rand -hex 32
-```
-
-#### 4. 🌐 Explore Available Tools
-
-Visit the homepage to see all available tools with user-friendly descriptions:
-
-- **Homepage**: **http://localhost:20253/**
-- Browse all 44+ GitHub tools organized by category
-- View user-friendly descriptions and use cases
-- Perfect for understanding the server's capabilities
-
-#### 5. 🔧 Switch GitHub Accounts
-
-To authenticate with a different GitHub account or refresh your session:
-
-- Visit: **http://localhost:20253/auth**
-- Complete OAuth flow with desired GitHub account
-
-#### 6. 🧪 Run the MCP Server
+#### 3. 🧪 Run the MCP Server
 
 ```bash
 npm run dev
 ```
 
-Or compile and run:
+Then log in and open Claude Desktop, as in Option 1, Steps 3 and 4.
+
+For Claude Code, build the executable first, then add it as in Option 1, Step 4. It is saved as `dist/github` on macOS or `dist/github.exe` on Windows:
 
 ```bash
-npm run build
-npm run bundle
 npm run package
 ```
+
+**Using your own GitHub OAuth app (optional):** turn on **Enable Device Flow** in the app's settings on GitHub, then put its client ID in `src/config/config.ts`.
+
+### 🔧 Switch GitHub Accounts
+
+Visit **http://localhost:20253/auth** again and approve with the other GitHub account.
 
 ## 📖 User Guide
 
@@ -202,6 +183,36 @@ documentation: [GitHub MCP User Guide](https://versed-blinker-33e.notion.site/Gi
 ---
 
 ## 📋 Changelog
+
+### v2.0.0 (2026-12-26)
+
+#### ⚠️ What You Need to Do
+
+- Quit all Claude apps before you start the new version
+- Log in with GitHub once more: logins from v1.x no longer work
+
+#### ✨ New Features
+
+- **Safer login**: You log in by entering a short code on GitHub. The executable no longer contains any secret
+- **Your login stays on your computer**: It is saved in the `.github-mcp` folder in your home folder, not in a database
+- **Claude Code support**: The server now also runs on computers without Claude Desktop
+- **Several Claude apps at once**: Claude Desktop and several Claude Code windows can use the tools at the same time
+
+#### 🔄 Changes
+
+- **Fewer permissions**: The server no longer asks to manage your organizations or edit your profile
+- **Cleaner log**: Tokens are no longer printed
+
+#### 📦 Dependencies
+
+- **zod**: Updated from `^3.25.76` to `^4.6.7`
+- **@modelcontextprotocol/sdk**: Updated from `^1.18.0` to `^1.32.3`
+- **typescript**: Updated from `^5.9.2` to `^7.1.2`
+- **axios**: Updated from `^1.12.2` to `^1.23.0`
+- **express**: Updated from `^5.1.0` to `^5.3.0`
+- **uuid**: Updated from `^13.0.0` to `^14.0.3`
+- **minimatch**: Updated from `^10.0.3` to `^11.0.27`
+- **Removed**: `mongodb`, `crypto-js`, `nodemon` and `ts-node`
 
 ### v1.3.0 (2025-09-17)
 
@@ -328,7 +339,6 @@ This MCP server provides comprehensive coverage of GitHub's REST API v4, includi
 - 🧠 **MCP SDK** – Model Context Protocol server framework
 - ✅ **Zod** – Schema-based input validation
 - 🔐 **OAuth 2.0** – Secure authentication
-- 📊 **MongoDB** – Data persistence
 - 🚀 **Express.js** – Web server framework
 
 ## 🤝 Contributing
@@ -374,5 +384,5 @@ MIT
 <div align="center">
   <p>Made with ❤️ by Padmanabha Das</p>
   <p>⭐ Star this repo if you found it helpful!</p>
-  <p><strong>Note:</strong> This server requires GitHub OAuth authentication. Please ensure you have proper credentials configured before running.</p>
+  <p><strong>Note:</strong> You need a GitHub account to use this server. Log in once at http://localhost:20253/auth after starting it.</p>
 </div>
