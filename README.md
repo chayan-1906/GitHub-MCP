@@ -1,6 +1,6 @@
 # 🐙 GitHub MCP Server
 
-[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/chayan-1906/GitHub-MCP)
+[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](https://github.com/chayan-1906/GitHub-MCP)
 [![Node.js](https://img.shields.io/badge/node.js-22.24+-green.svg)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/typescript-7.1.2-blue.svg)](https://www.typescriptlang.org/)
 [![Express](https://img.shields.io/badge/express-5.3.0-black.svg)](https://expressjs.com/)
@@ -12,6 +12,8 @@ An MCP-compliant server built with TypeScript to extend Claude and other AI agen
 Repositories, Branches, Commits, Issues, Pull Requests, Releases, and Actions. Pre-built executables available for
 macOS and Windows for easy end-user installation without Node.js dependencies.
 
+It is strong at **managing your own repositories**: create, rename and fork them, switch them between public and private, manage collaborators and branches, and create, edit and delete releases.
+
 ---
 
 <img src="https://raw.githubusercontent.com/chayan-1906/GitHub-MCP/master/github.png" alt="logo" width="150"/>
@@ -22,15 +24,17 @@ macOS and Windows for easy end-user installation without Node.js dependencies.
 
 The executable works with [Claude Desktop](https://claude.ai/download) and [Claude Code](https://claude.com/claude-code).
 
+> **Updating from v2.0.0?** Quit all Claude apps, then replace the old executable with the new one in the same place. Your login stays.
+>
 > **Updating from v1.x?** Quit all Claude apps before you start the new version, then log in with GitHub once more.
 
 #### 1. Download the Executable:
 
 **macOS (Apple silicon):**
-📦 [Download macOS Executable](https://github.com/chayan-1906/GitHub-MCP/releases/download/v2.0.0/github)
+📦 [Download macOS Executable](https://github.com/chayan-1906/GitHub-MCP/releases/download/v2.1.0/github)
 
 **Windows:**
-📦 [Download Windows Executable](https://github.com/chayan-1906/GitHub-MCP/releases/download/v2.0.0/github.exe)
+📦 [Download Windows Executable](https://github.com/chayan-1906/GitHub-MCP/releases/download/v2.1.0/github.exe)
 
 #### 2. Run the Executable:
 
@@ -70,15 +74,18 @@ You can now stop the executable you started in Step 2. Claude starts it by itsel
 Visit the homepage to browse all available tools while Claude or the executable is running:
 
 - **Homepage**: **http://localhost:20253/**
-- See all 44 GitHub tools with user-friendly descriptions
+- See all 56 GitHub tools with user-friendly descriptions
 - Great for understanding what the server can do
 
 #### 6. Start Asking Tasks:
 
-Claude will now recognize the available tools with descriptions
+Just ask in your own words, or paste a GitHub link. For example:
 
-**Important**: When prompting Claude, include "use available GitHub tools" in your prompts to ensure the LLM utilizes
-the GitHub MCP tools instead of defaulting to web search
+- "Where is `getGitHubAccessToken` defined in chayan-1906/GitHub-MCP?"
+- "Why did the last build in my repo fail?"
+- "Show me the comments on this pull request, and reply to the first one"
+
+**Claude Desktop**: If Claude searches the web instead of using the GitHub tools, add "use the GitHub tools" to your prompt. Claude Code normally picks them by itself
 
 ### Option 2: Build from Source
 
@@ -130,12 +137,18 @@ documentation: [GitHub MCP User Guide](https://versed-blinker-33e.notion.site/Gi
 |--------------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `my-github-account`            | Profile       | Retrieves details of the authenticated GitHub user, including username, display name, email (if available), avatar URL, and profile link                                                                                   |
 |                                |               |                                                                                                                                                                                                                            |
+| `search-code`                  | Search        | Searches for words in code on GitHub, for example the name of a function, class or interface, and returns the files with the matching lines                                                                                 |
+| `search-repositories`          | Search        | Searches for repositories on GitHub by name, description, topic, language or stars                                                                                                                                         |
+| `search-issues`                | Search        | Searches for issues on GitHub by words, author, label or state                                                                                                                                                             |
+| `search-pull-requests`         | Search        | Searches for pull requests on GitHub by words, author, label or state                                                                                                                                                      |
+|                                |               |                                                                                                                                                                                                                            |
 | `list-repositories`            | Repositories  | Fetches repositories user has access to. Calls repeatedly with increasing currentPage until result is empty                                                                                                                |
 | `get-repository-details`       | Repositories  | Fetches metadata of a GitHub repository (e.g., default branch, visibility, description, etc.). Useful before accessing files or commits from a repo                                                                        |
 | `create-repository`            | Repositories  | Creates a new GitHub repository for the authenticated user with optional description, visibility, and initialization                                                                                                       |
 | `update-repository`            | Repositories  | Updates repository description and/or tags (topics) of a GitHub repository                                                                                                                                                 |
 | `rename-repository`            | Repositories  | Renames a GitHub repository owned by the authenticated user                                                                                                                                                                |
 | `delete-repository`            | Repositories  | Deletes a GitHub repository owned by the authenticated user. This action is irreversible                                                                                                                                   |
+| `fork-repository`              | Repositories  | Forks a GitHub repository into the account of the authenticated user, or into an organization                                                                                                                              |
 | `modify-repository-visibility` | Repositories  | Modifies a GitHub repository visibility (private/public/internal)                                                                                                                                                          |
 | `list-collaborators`           | Repositories  | Returns a combined list of accepted collaborators and pending invitations for a GitHub Repository, each marked with their status                                                                                           |
 | `add-remove-collaborators`     | Repositories  | Adds or removes a collaborator from a GitHub repository                                                                                                                                                                    |
@@ -148,7 +161,8 @@ documentation: [GitHub MCP User Guide](https://versed-blinker-33e.notion.site/Gi
 |                                |               |                                                                                                                                                                                                                            |
 | `repository-tree`              | Files         | Displays the hierarchical tree structure of a GitHub repository branch with ASCII tree formatting. Shows files and directories in a visual tree layout with filtering and pagination support.                              |
 | `get-file-content`             | Files         | Reads and returns the raw content of a specific file from a GitHub repository branch                                                                                                                                       |
-| `commit-remote-file`           | Files         | Commits a file to a GitHub Repository using GitHub API. This does not use the local file system. • parentCommitSha & baseTreeSha: must be real SHAs. • If the repository is empty, omit these fields (don't pass 000…000). |
+| `get-file-blame`               | Files         | Shows who last changed each part of a file, when, and in which commit (git blame)                                                                                                                                          |
+| `commit-files`                 | Files         | Adds, changes and deletes one or more files on a branch in a single commit. All other files stay as they are. This does not use the local file system                                                                      |
 |                                |               |                                                                                                                                                                                                                            |
 | `list-commits`                 | Commits       | Fetches commits in a branch of a GitHub repository, page by page                                                                                                                                                           |
 | `get-commit-modifications`     | Commits       | Returns the list of files modified in a specific GitHub commit                                                                                                                                                             |
@@ -160,6 +174,7 @@ documentation: [GitHub MCP User Guide](https://versed-blinker-33e.notion.site/Gi
 | `update-issue`                 | Issues        | Updates the title, body, and/or labels of an existing GitHub issue. Also works for pull requests since PRs are treated as issues for label management.                                                                     |
 | `update-issue-state`           | Issues        | Updates the state of a GitHub issue (open or closed) by issue number                                                                                                                                                       |
 | `assign-issue`                 | Issues        | Assigns one or more GitHub users to a GitHub issue                                                                                                                                                                         |
+| `add-comment`                  | Issues        | Adds a new comment to a GitHub issue or pull request                                                                                                                                                                      |
 |                                |               |                                                                                                                                                                                                                            |
 | `list-pull-requests`           | Pull Requests | Fetches all pull requests from a GitHub repository, page by page. Filter by state and sort options available                                                                                                               |
 | `get-pull-request-details`     | Pull Requests | Fetches detailed information about a specific GitHub pull request by PR number                                                                                                                                             |
@@ -174,6 +189,12 @@ documentation: [GitHub MCP User Guide](https://versed-blinker-33e.notion.site/Gi
 | `request-pull-request-review`  | Pull Requests | Requests reviews from users and/or teams for a GitHub pull request                                                                                                                                                         |
 | `dismiss-pull-request-review`  | Pull Requests | Dismisses a pull request review with a message explaining why it was dismissed                                                                                                                                             |
 | `mark-pull-request-review`     | Pull Requests | Submits a pending pull request review by marking it with APPROVE, REQUEST_CHANGES, or COMMENT                                                                                                                              |
+| `get-pull-request-comments`    | Pull Requests | Fetches all comments of a pull request: the normal conversation, and the comments on lines of code grouped by thread                                                                                                      |
+| `reply-to-pull-request-comment` | Pull Requests | Replies to a comment on a line of code in a pull request, in the same thread                                                                                                                                              |
+|                                |               |                                                                                                                                                                                                                            |
+| `list-workflow-runs`           | Actions       | Lists the GitHub Actions runs (builds, tests, deployments) of a repository, newest first, with their status and result                                                                                                    |
+| `get-workflow-run`             | Actions       | Fetches one GitHub Actions run with all its jobs and steps and their results                                                                                                                                               |
+| `get-job-logs`                 | Actions       | Fetches the log of a GitHub Actions job: the lines before the last error, and a list of all error lines                                                                                                                   |
 |                                |               |                                                                                                                                                                                                                            |
 | `list-releases`                | Releases      | Fetches all releases in a GitHub repository, page by page                                                                                                                                                                  |
 | `create-release`               | Releases      | Creates a GitHub release from an existing tag or creates a new tag and release                                                                                                                                             |
@@ -183,6 +204,37 @@ documentation: [GitHub MCP User Guide](https://versed-blinker-33e.notion.site/Gi
 ---
 
 ## 📋 Changelog
+
+### v2.1.0 (2026-12-27)
+
+You do not need to log in again when you update from v2.0.0.
+
+#### ✨ New Features
+
+- **Search**: Find code, repositories, issues and pull requests with `search-code`, `search-repositories`, `search-issues` and `search-pull-requests`
+- **Comments**: Write comments with `add-comment`, read all comments of a pull request with `get-pull-request-comments`, and answer comments on lines of code with `reply-to-pull-request-comment`
+- **GitHub Actions**: See runs and find out why one failed with `list-workflow-runs`, `get-workflow-run` and `get-job-logs`
+- **Several files in one commit**: `commit-files` adds, changes and deletes files together. It replaces `commit-remote-file`
+- **Fork and blame**: Fork a repository with `fork-repository`, and see who last changed a line with `get-file-blame`
+
+#### 🔄 Changes
+
+- **No more "use available GitHub tools"**: The server now tells Claude Code when to use its tools
+- **Default branch**: `list-commits`, `get-file-content` and `repository-tree` use the default branch when you do not name one
+- **Safer tools**: Every tool is marked as read-only, as adding something new, or as able to change or delete something, so AI apps can warn you before risky ones
+
+#### 🐛 Bug Fixes
+
+- `list-commits` returned commits without message, author and date
+- `list-pull-request-commits` now also returns the message, author and date
+
+#### 📦 Dependencies
+
+- **minimatch**: Updated from `^11.0.27` to `^11.0.28`
+
+#### 📊 Statistics
+
+- **Total Tools**: 56 (increased from 44 in v2.0.0)
 
 ### v2.0.0 (2026-12-26)
 
@@ -298,6 +350,8 @@ documentation: [GitHub MCP User Guide](https://versed-blinker-33e.notion.site/Gi
 ## 🔧 Features
 
 - **🔐 OAuth Authentication**: Secure GitHub OAuth integration
+- **🔍 Search**: Find code, repositories, issues, and pull requests
+- **⚙️ GitHub Actions**: See runs and read the logs of failed jobs
 - **📊 Repository Management**: Complete CRUD operations for repositories
 - **🌳 Branch Operations**: Create, list, and manage branches
 - **📝 Issue Tracking**: Full issue lifecycle management
