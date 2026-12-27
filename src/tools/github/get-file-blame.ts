@@ -9,8 +9,11 @@ import { getGitHubErrorMessage } from "../../utils/errors";
 import { getGitHubAccessToken } from "../../services/OAuth";
 import { IBlameRange, IBlameResponse } from "../../types/blame";
 
+// more code than this would make the answer too long
+const maxLinesWithCode = 300;
+
 const blameQuery = `
-    query ($owner: String!, $repository: String!, $branch: String!, $filePath: String!) {
+    query ($owner: String!, $repository: String!, $branch: String!, $filePath: String!, $file: String!) {
         repository(owner: $owner, name: $repository) {
             object(expression: $branch) {
                 ... on Commit {
@@ -23,6 +26,9 @@ const blameQuery = `
                     }
                 }
             }
+            file: object(expression: $file) {
+                ... on Blob { text isTruncated }
+            }
         }
     }
 `;
@@ -34,7 +40,7 @@ const getFileBlame = async (accessToken: string, owner: string, repository: stri
 
     const {data: {data, errors}} = await axios.post<IBlameResponse>(
         apis.graphqlApi(),
-        {query: blameQuery, variables: {owner, repository, branch, filePath}},
+        {query: blameQuery, variables: {owner, repository, branch, filePath, file: `${branch}:${filePath}`}},
         buildHeader(accessToken),
     );
     if (errors?.length) {
@@ -55,19 +61,29 @@ const getFileBlame = async (accessToken: string, owner: string, repository: stri
         throw new Error(`The file has only ${totalLines} lines`);
     }
 
+    const file = data?.repository?.file;
+    const codeLines: string[] | null = file?.text && !file.isTruncated && lastLine - startLine < maxLinesWithCode ? file.text.split(/\r?\n/) : null;
+
     return {
         filePath,
         totalLines,
+        ...(!codeLines && {note: `The code is only included for text files, and when ${maxLinesWithCode} lines or fewer are shown. Use startLine and endLine`}),
         changes: ranges
             .filter(({startingLine, endingLine}: IBlameRange) => endingLine >= startLine && startingLine <= lastLine)
-            .map(({startingLine, endingLine, commit}: IBlameRange) => ({
-                lines: `${Math.max(startingLine, startLine)}-${Math.min(endingLine, lastLine)}`,
-                author: commit.author?.user?.login ?? commit.author?.name ?? 'unknown',
-                date: commit.committedDate,
-                message: commit.messageHeadline,
-                commitSha: commit.oid,
-                url: commit.url,
-            })),
+            .map(({startingLine, endingLine, commit}: IBlameRange) => {
+                const from: number = Math.max(startingLine, startLine);
+                const to: number = Math.min(endingLine, lastLine);
+
+                return {
+                    lines: `${from}-${to}`,
+                    author: commit.author?.user?.login ?? commit.author?.name ?? 'unknown',
+                    date: commit.committedDate,
+                    message: commit.messageHeadline,
+                    commitSha: commit.oid,
+                    url: commit.url,
+                    ...(codeLines && {code: codeLines.slice(from - 1, to).join('\n')}),
+                };
+            }),
     };
 }
 

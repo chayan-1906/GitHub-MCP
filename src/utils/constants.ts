@@ -699,7 +699,7 @@ const tools: TToolsMap = {
     getFileBlame: {
         name: 'get-file-blame',
         category: 'Files',
-        techDescription: 'Shows who last changed each part of a text file in a GitHub repository, when, and in which commit (git blame). For a big file, limit it with startLine and endLine',
+        techDescription: 'Shows who last changed each part of a text file in a GitHub repository, when, and in which commit (git blame). Includes the code of each part when 300 lines or fewer are shown, so limit a big file with startLine and endLine',
         userFriendlyDescription: 'See who last changed each line of a file, and when',
         parameters: [
             {

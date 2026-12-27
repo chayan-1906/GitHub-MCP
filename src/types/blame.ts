@@ -24,6 +24,11 @@ export interface IBlameResponse {
                     ranges: IBlameRange[];
                 };
             } | null;
+            // null when the file does not exist. text is null for files that are not text, such as images
+            file: {
+                text?: string | null;
+                isTruncated?: boolean;
+            } | null;
         } | null;
     };
     errors?: { message: string; }[];
