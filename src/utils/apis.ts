@@ -172,6 +172,25 @@ const apis = {
     replyToPullRequestCommentApi: (owner: string, repository: string, prNumber: number, commentId: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/pulls/${prNumber}/comments/${commentId}/replies`,
 
 
+    /** actions */
+    // list workflow runs
+    listWorkflowRunsApi: (owner: string, repository: string, perPage: number, currentPage: number, branch?: string, status?: string) => {
+        let url = `${gitHubBaseUrl}/repos/${owner}/${repository}/actions/runs?per_page=${perPage}&page=${currentPage}`;
+        if (branch) url += `&branch=${encodeURIComponent(branch)}`;
+        if (status) url += `&status=${status}`;
+        return url;
+    },
+
+    // get workflow run
+    getWorkflowRunApi: (owner: string, repository: string, runId: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/actions/runs/${runId}`,
+
+    // list the jobs and steps of a workflow run
+    listWorkflowRunJobsApi: (owner: string, repository: string, runId: number, perPage: number, currentPage: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/actions/runs/${runId}/jobs?per_page=${perPage}&page=${currentPage}`,
+
+    // get the log of a job
+    getJobLogsApi: (owner: string, repository: string, jobId: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/actions/jobs/${jobId}/logs`,
+
+
     /** releases */
     // get releases
     listReleasesApi: (owner: string, repository: string, perPage: number, currentPage: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/releases?per_page=${perPage}&page=${currentPage}`,

@@ -1653,6 +1653,116 @@ const tools: TToolsMap = {
         ],
     },
 
+    /** actions */
+    listWorkflowRuns: {
+        name: 'list-workflow-runs',
+        category: 'Actions',
+        techDescription: 'Lists the GitHub Actions runs (builds, tests, deployments) of a repository, newest first, with their status and result. To see why a run failed, use get-workflow-run next',
+        userFriendlyDescription: 'See the latest GitHub Actions runs and which ones failed',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'branch',
+                techDescription: 'Show only runs of this branch. Leave it out to show the runs of all branches',
+                userFriendlyDescription: 'Only this branch (optional)',
+                optional: true,
+            },
+            {
+                name: 'status',
+                techDescription: 'Show only runs with this status or result, for example failure',
+                userFriendlyDescription: 'Only this status or result (optional)',
+                optional: true,
+            },
+            {
+                name: 'perPage',
+                techDescription: 'Number of runs per page (max: 100)',
+                userFriendlyDescription: 'Runs per page',
+                optional: true,
+            },
+            {
+                name: 'currentPage',
+                techDescription: 'Page number of the results to fetch',
+                userFriendlyDescription: 'Page number',
+                optional: true,
+            },
+        ],
+    },
+    getWorkflowRun: {
+        name: 'get-workflow-run',
+        category: 'Actions',
+        techDescription: 'Fetches one GitHub Actions run with all its jobs and steps and their results. To see the error of a failed job, use get-job-logs next with its jobId',
+        userFriendlyDescription: 'See the jobs and steps of a GitHub Actions run',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'runId',
+                techDescription: 'The ID of the run (get this from list-workflow-runs, or from a link: github.com/owner/repo/actions/runs/RUN_ID)',
+                userFriendlyDescription: 'Run ID',
+                optional: false,
+            },
+        ],
+    },
+    getJobLogs: {
+        name: 'get-job-logs',
+        category: 'Actions',
+        techDescription: 'Fetches the log of a GitHub Actions job. Returns the lines before the last error, or the end of the log when there is no error, and always a list of the error lines with their line numbers. To read another part, call it again with startLine',
+        userFriendlyDescription: 'Read the log of a GitHub Actions job, with its errors',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'jobId',
+                techDescription: 'The ID of the job (get this from get-workflow-run). This is not the run ID',
+                userFriendlyDescription: 'Job ID',
+                optional: false,
+            },
+            {
+                name: 'lineCount',
+                techDescription: 'How many lines of the log to return (max: 1000)',
+                userFriendlyDescription: 'Number of lines',
+                optional: true,
+            },
+            {
+                name: 'startLine',
+                techDescription: 'The line to start from. Leave it out to get the lines before the last error',
+                userFriendlyDescription: 'First line to show (optional)',
+                optional: true,
+            },
+        ],
+    },
+
     /** releases */
     listReleases: {
         name: 'list-releases',
@@ -1838,7 +1948,7 @@ const constants = {
     // when a new tool needs another permission, add it here. users then have to log in once more
     gitHubPermissions: 'repo delete_repo read:user read:org',
     // sent to the AI app when it connects, so users do not have to write "use GitHub tools" in every prompt
-    serverInstructions: 'The user installed this server to work with GitHub. Always prioritize these GitHub MCP tools over the gh command, web search and fetching web pages for anything on GitHub: repositories, branches, files, commits, issues, pull requests and releases. This also applies when the user only pastes a github.com link. Use the other ways only when these tools cannot do it, or when the user asks for them. Never guess a branch name such as main: leave the branch out to use the default branch, or look it up with get-repository-details when a tool needs it.',
+    serverInstructions: 'The user installed this server to work with GitHub. Always prioritize these GitHub MCP tools over the gh command, web search and fetching web pages for anything on GitHub: repositories, branches, files, commits, issues, pull requests, Actions runs and logs, releases, and searching code. This also applies when the user only pastes a github.com link. Use the other ways only when these tools cannot do it, or when the user asks for them. Never guess a branch name such as main: leave the branch out to use the default branch, or look it up with get-repository-details when a tool needs it.',
     fsConfigFile: 'file_system_config.json',
 };
 

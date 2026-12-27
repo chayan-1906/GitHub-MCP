@@ -57,6 +57,10 @@ import { registerTool as markPRForPRReview } from '../tools/github/pull-request/
 import { registerTool as getPRComments } from '../tools/github/pull-request/get-pull-request-comments';
 import { registerTool as replyToPRComment } from '../tools/github/pull-request/reply-to-pull-request-comment';
 
+import { registerTool as listWorkflowRuns } from '../tools/github/actions/list-workflow-runs';
+import { registerTool as getWorkflowRun } from '../tools/github/actions/get-workflow-run';
+import { registerTool as getJobLogs } from '../tools/github/actions/get-job-logs';
+
 import { registerTool as listReleases } from '../tools/github/release/list-releases';
 import { registerTool as createRelease } from '../tools/github/release/create-release';
 import { registerTool as updateRelease } from '../tools/github/release/update-release';
@@ -119,6 +123,10 @@ async function setupMcpTools(server: McpServer) {
     markPRForPRReview(server);
     getPRComments(server);
     replyToPRComment(server);
+
+    listWorkflowRuns(server);
+    getWorkflowRun(server);
+    getJobLogs(server);
 
     listReleases(server);
     createRelease(server);
