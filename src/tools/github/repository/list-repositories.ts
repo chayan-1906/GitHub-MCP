@@ -23,12 +23,15 @@ const listRepositories = async (accessToken: string, perPage: number, currentPag
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.listRepositories;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            perPage: z.number().min(1).max(60).default(30).describe(toolConfig.parameters.find(p => p.name === 'perPage')?.techDescription || ''),
-            currentPage: z.number().min(1).default(1).describe(toolConfig.parameters.find(p => p.name === 'currentPage')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                perPage: z.number().min(1).max(60).default(30).describe(toolConfig.parameters.find(p => p.name === 'perPage')?.techDescription || ''),
+                currentPage: z.number().min(1).default(1).describe(toolConfig.parameters.find(p => p.name === 'currentPage')?.techDescription || ''),
+            },
+            annotations: {readOnlyHint: true},
         },
         async ({perPage, currentPage}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

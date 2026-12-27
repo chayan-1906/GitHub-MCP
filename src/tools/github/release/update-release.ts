@@ -44,19 +44,22 @@ const updateRelease = async (accessToken: string, owner: string, repository: str
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.updateRelease;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            releaseId: z.number().describe(toolConfig.parameters.find(p => p.name === 'releaseId')?.techDescription || ''),
-            tagName: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'tagName')?.techDescription || ''),
-            name: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'name')?.techDescription || ''),
-            body: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
-            draft: z.boolean().optional().describe(toolConfig.parameters.find(p => p.name === 'draft')?.techDescription || ''),
-            prerelease: z.boolean().optional().describe(toolConfig.parameters.find(p => p.name === 'prerelease')?.techDescription || ''),
-            targetCommitish: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'targetCommitish')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                releaseId: z.number().describe(toolConfig.parameters.find(p => p.name === 'releaseId')?.techDescription || ''),
+                tagName: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'tagName')?.techDescription || ''),
+                name: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'name')?.techDescription || ''),
+                body: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
+                draft: z.boolean().optional().describe(toolConfig.parameters.find(p => p.name === 'draft')?.techDescription || ''),
+                prerelease: z.boolean().optional().describe(toolConfig.parameters.find(p => p.name === 'prerelease')?.techDescription || ''),
+                targetCommitish: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'targetCommitish')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: true},
         },
         async ({owner, repository, releaseId, tagName, name, body, draft, prerelease, targetCommitish}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

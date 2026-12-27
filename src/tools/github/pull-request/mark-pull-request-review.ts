@@ -40,16 +40,19 @@ const markPullRequestReview = async (accessToken: string, owner: string, reposit
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.markPRForPRReview;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
-            reviewId: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'reviewId')?.techDescription || ''),
-            event: z.enum(['APPROVE', 'REQUEST_CHANGES', 'COMMENT']).describe(toolConfig.parameters.find(p => p.name === 'event')?.techDescription || ''),
-            body: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
+                reviewId: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'reviewId')?.techDescription || ''),
+                event: z.enum(['APPROVE', 'REQUEST_CHANGES', 'COMMENT']).describe(toolConfig.parameters.find(p => p.name === 'event')?.techDescription || ''),
+                body: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: true},
         },
         async ({owner, repository, prNumber, reviewId, event, body}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

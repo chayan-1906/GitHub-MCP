@@ -30,15 +30,18 @@ const createIssue = async (accessToken: string, owner: string, repository: strin
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.createIssue;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            issueTitle: z.string().describe(toolConfig.parameters.find(p => p.name === 'issueTitle')?.techDescription || ''),
-            body: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
-            labels: z.array(z.string()).optional().describe(toolConfig.parameters.find(p => p.name === 'labels')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                issueTitle: z.string().describe(toolConfig.parameters.find(p => p.name === 'issueTitle')?.techDescription || ''),
+                body: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
+                labels: z.array(z.string()).optional().describe(toolConfig.parameters.find(p => p.name === 'labels')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: false},
         },
         async ({owner, repository, issueTitle, body, labels}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

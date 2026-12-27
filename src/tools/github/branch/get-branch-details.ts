@@ -15,13 +15,16 @@ const getBranchDetails = async (accessToken: string, owner: string, repository: 
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.getBranchDetails;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            branch: z.string().describe(toolConfig.parameters.find(p => p.name === 'branch')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                branch: z.string().describe(toolConfig.parameters.find(p => p.name === 'branch')?.techDescription || ''),
+            },
+            annotations: {readOnlyHint: true},
         },
         async ({owner, repository, branch}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

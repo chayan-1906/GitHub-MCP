@@ -25,16 +25,19 @@ const addRemoveCollaborators = async (accessToken: string, owner: string, reposi
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.addRemoveCollaborators;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            targetUserName: z.string().describe(toolConfig.parameters.find(p => p.name === 'targetUserName')?.techDescription || ''),
-            action: z.enum(['add', 'remove']).describe(toolConfig.parameters.find(p => p.name === 'action')?.techDescription || ''),
-            status: z.enum(['accepted', 'pending']).optional().describe(toolConfig.parameters.find(p => p.name === 'status')?.techDescription || ''),
-            invitationId: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'invitationId')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                targetUserName: z.string().describe(toolConfig.parameters.find(p => p.name === 'targetUserName')?.techDescription || ''),
+                action: z.enum(['add', 'remove']).describe(toolConfig.parameters.find(p => p.name === 'action')?.techDescription || ''),
+                status: z.enum(['accepted', 'pending']).optional().describe(toolConfig.parameters.find(p => p.name === 'status')?.techDescription || ''),
+                invitationId: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'invitationId')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: true},
         },
         async ({owner, repository, targetUserName, invitationId, action, status}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

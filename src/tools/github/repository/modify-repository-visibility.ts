@@ -17,13 +17,16 @@ const modifyRepositoryVisibility = async (accessToken: string, owner: string, re
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.modifyRepositoryVisibility;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            visibility: z.enum(['public', 'private', 'internal']).describe(toolConfig.parameters.find(p => p.name === 'visibility')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                visibility: z.enum(['public', 'private', 'internal']).describe(toolConfig.parameters.find(p => p.name === 'visibility')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: true},
         },
         async ({owner, repository, visibility}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

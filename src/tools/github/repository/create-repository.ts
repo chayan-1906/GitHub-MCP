@@ -33,14 +33,17 @@ const createRepository = async (accessToken: string, options: ICreateRepositoryP
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.createRepository;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            name: z.string().describe(toolConfig.parameters.find(p => p.name === 'name')?.techDescription || ''),
-            description: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'description')?.techDescription || ''),
-            private: z.boolean().optional().describe(toolConfig.parameters.find(p => p.name === 'private')?.techDescription || ''),
-            autoInit: z.boolean().optional().describe(toolConfig.parameters.find(p => p.name === 'autoInit')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                name: z.string().describe(toolConfig.parameters.find(p => p.name === 'name')?.techDescription || ''),
+                description: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'description')?.techDescription || ''),
+                private: z.boolean().optional().describe(toolConfig.parameters.find(p => p.name === 'private')?.techDescription || ''),
+                autoInit: z.boolean().optional().describe(toolConfig.parameters.find(p => p.name === 'autoInit')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: false},
         },
         async ({name, description, private: isPrivate, autoInit}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

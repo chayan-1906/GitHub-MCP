@@ -34,15 +34,18 @@ const requestPullRequestReview = async (accessToken: string, owner: string, repo
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.requestPRReview;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
-            reviewers: z.array(z.string()).optional().describe(toolConfig.parameters.find(p => p.name === 'reviewers')?.techDescription || ''),
-            teamReviewers: z.array(z.string()).optional().describe(toolConfig.parameters.find(p => p.name === 'teamReviewers')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
+                reviewers: z.array(z.string()).optional().describe(toolConfig.parameters.find(p => p.name === 'reviewers')?.techDescription || ''),
+                teamReviewers: z.array(z.string()).optional().describe(toolConfig.parameters.find(p => p.name === 'teamReviewers')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: false},
         },
         async ({owner, repository, prNumber, reviewers, teamReviewers}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();

@@ -10,6 +10,172 @@ const tools: TToolsMap = {
         parameters: [],
     },
 
+    /** search */
+    searchCode: {
+        name: 'search-code',
+        category: 'Search',
+        techDescription: 'Searches for words in code on GitHub, for example the name of a function, class or interface, and returns the files with the matching lines. It finds every place with these words, not only the definition. Only the default branch and files smaller than 384 KB are searched. Limited to 10 searches per minute',
+        userFriendlyDescription: 'Find a function, an interface or any word in code',
+        parameters: [
+            {
+                name: 'query',
+                techDescription: 'Words to search for. Can include GitHub code search filters such as language:typescript, path:src or filename:package.json, but needs at least one word',
+                userFriendlyDescription: 'What to search for',
+                optional: false,
+            },
+            {
+                name: 'owner',
+                techDescription: 'Search only in repositories of this GitHub username or organization. Leave it out to search all of GitHub',
+                userFriendlyDescription: 'Search only in this account (optional)',
+                optional: true,
+            },
+            {
+                name: 'repository',
+                techDescription: 'Search only in this GitHub Repository. Needs owner',
+                userFriendlyDescription: 'Search only in this repository (optional)',
+                optional: true,
+            },
+            {
+                name: 'perPage',
+                techDescription: 'Number of results per page (max: 100)',
+                userFriendlyDescription: 'Results per page',
+                optional: true,
+            },
+            {
+                name: 'currentPage',
+                techDescription: 'Page number of the results to fetch',
+                userFriendlyDescription: 'Page number',
+                optional: true,
+            },
+        ],
+    },
+    searchRepositories: {
+        name: 'search-repositories',
+        category: 'Search',
+        techDescription: 'Searches for repositories on GitHub by name, description, topic, language or stars',
+        userFriendlyDescription: 'Find repositories by name, topic or language',
+        parameters: [
+            {
+                name: 'query',
+                techDescription: 'Words to search for. Can include GitHub repository search filters such as language:typescript, topic:mcp, stars:>100 or in:readme',
+                userFriendlyDescription: 'What to search for',
+                optional: false,
+            },
+            {
+                name: 'owner',
+                techDescription: 'Search only in repositories of this GitHub username or organization. Leave it out to search all of GitHub',
+                userFriendlyDescription: 'Search only in this account (optional)',
+                optional: true,
+            },
+            {
+                name: 'sort',
+                techDescription: 'Sort by stars, forks or updated, highest or newest first. Leave it out for the best match',
+                userFriendlyDescription: 'Sort by (stars/forks/updated)',
+                optional: true,
+            },
+            {
+                name: 'perPage',
+                techDescription: 'Number of results per page (max: 100)',
+                userFriendlyDescription: 'Results per page',
+                optional: true,
+            },
+            {
+                name: 'currentPage',
+                techDescription: 'Page number of the results to fetch',
+                userFriendlyDescription: 'Page number',
+                optional: true,
+            },
+        ],
+    },
+    searchIssues: {
+        name: 'search-issues',
+        category: 'Search',
+        techDescription: 'Searches for issues on GitHub by words, author, label or state. For pull requests, use search-pull-requests',
+        userFriendlyDescription: 'Find issues by words, author, label or state',
+        parameters: [
+            {
+                name: 'query',
+                techDescription: 'Words to search for. Can include GitHub issue search filters such as is:open, author:username, assignee:username, label:bug or created:>2026-01-01',
+                userFriendlyDescription: 'What to search for',
+                optional: false,
+            },
+            {
+                name: 'owner',
+                techDescription: 'Search only in repositories of this GitHub username or organization. Leave it out to search all of GitHub',
+                userFriendlyDescription: 'Search only in this account (optional)',
+                optional: true,
+            },
+            {
+                name: 'repository',
+                techDescription: 'Search only in this GitHub Repository. Needs owner',
+                userFriendlyDescription: 'Search only in this repository (optional)',
+                optional: true,
+            },
+            {
+                name: 'sort',
+                techDescription: 'Sort by created, updated or comments, newest or highest first. Leave it out for the best match',
+                userFriendlyDescription: 'Sort by (created/updated/comments)',
+                optional: true,
+            },
+            {
+                name: 'perPage',
+                techDescription: 'Number of results per page (max: 100)',
+                userFriendlyDescription: 'Results per page',
+                optional: true,
+            },
+            {
+                name: 'currentPage',
+                techDescription: 'Page number of the results to fetch',
+                userFriendlyDescription: 'Page number',
+                optional: true,
+            },
+        ],
+    },
+    searchPRs: {
+        name: 'search-pull-requests',
+        category: 'Search',
+        techDescription: 'Searches for pull requests on GitHub by words, author, label or state. For issues, use search-issues',
+        userFriendlyDescription: 'Find pull requests by words, author, label or state',
+        parameters: [
+            {
+                name: 'query',
+                techDescription: 'Words to search for. Can include GitHub pull request search filters such as is:open, is:merged, author:username, review-requested:username, label:bug or base:master',
+                userFriendlyDescription: 'What to search for',
+                optional: false,
+            },
+            {
+                name: 'owner',
+                techDescription: 'Search only in repositories of this GitHub username or organization. Leave it out to search all of GitHub',
+                userFriendlyDescription: 'Search only in this account (optional)',
+                optional: true,
+            },
+            {
+                name: 'repository',
+                techDescription: 'Search only in this GitHub Repository. Needs owner',
+                userFriendlyDescription: 'Search only in this repository (optional)',
+                optional: true,
+            },
+            {
+                name: 'sort',
+                techDescription: 'Sort by created, updated or comments, newest or highest first. Leave it out for the best match',
+                userFriendlyDescription: 'Sort by (created/updated/comments)',
+                optional: true,
+            },
+            {
+                name: 'perPage',
+                techDescription: 'Number of results per page (max: 100)',
+                userFriendlyDescription: 'Results per page',
+                optional: true,
+            },
+            {
+                name: 'currentPage',
+                techDescription: 'Page number of the results to fetch',
+                userFriendlyDescription: 'Page number',
+                optional: true,
+            },
+        ],
+    },
+
     /** repositories */
     listRepositories: {
         name: 'list-repositories',
@@ -158,6 +324,44 @@ const tools: TToolsMap = {
                 techDescription: 'The name of the GitHub Repository',
                 userFriendlyDescription: 'Repository name',
                 optional: false,
+            },
+        ],
+    },
+    forkRepository: {
+        name: 'fork-repository',
+        category: 'Repositories',
+        techDescription: 'Forks a GitHub repository into the account of the authenticated user, or into an organization',
+        userFriendlyDescription: 'Copy a repository into your own account or organization',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository to fork',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository to fork',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'organization',
+                techDescription: 'Organization to fork into. Leave it out to fork into the account of the user',
+                userFriendlyDescription: 'Organization to copy it into (optional)',
+                optional: true,
+            },
+            {
+                name: 'newName',
+                techDescription: 'Name for the fork. Leave it out to keep the original name',
+                userFriendlyDescription: 'New name (optional)',
+                optional: true,
+            },
+            {
+                name: 'defaultBranchOnly',
+                techDescription: 'True to copy only the default branch, false to copy all branches (default: false)',
+                userFriendlyDescription: 'Copy only the default branch (optional)',
+                optional: true,
             },
         ],
     },
@@ -424,9 +628,9 @@ const tools: TToolsMap = {
             },
             {
                 name: 'branch',
-                techDescription: 'Branch name to display tree structure from',
-                userFriendlyDescription: 'Branch name',
-                optional: false,
+                techDescription: 'Branch name to display tree structure from. Leave it out to use the default branch',
+                userFriendlyDescription: 'Branch name (default branch if left out)',
+                optional: true,
             },
             {
                 name: 'pattern',
@@ -486,17 +690,61 @@ const tools: TToolsMap = {
             },
             {
                 name: 'branch',
-                techDescription: 'Branch name',
-                userFriendlyDescription: 'Branch name',
-                optional: false,
+                techDescription: 'Branch name. Leave it out to use the default branch',
+                userFriendlyDescription: 'Branch name (default branch if left out)',
+                optional: true,
             },
         ],
     },
-    commitRemoteFile: {
-        name: 'commit-remote-file',
+    getFileBlame: {
+        name: 'get-file-blame',
         category: 'Files',
-        techDescription: 'Commits a file to a GitHub Repository using GitHub API. This does not use the local file system. • parentCommitSha & baseTreeSha: must be real SHAs. • If the repository is empty, omit these fields (don\'t pass 000…000).',
-        userFriendlyDescription: 'Create or update a file in a repository with a commit',
+        techDescription: 'Shows who last changed each part of a text file in a GitHub repository, when, and in which commit (git blame). Includes the code of each part when 300 lines or fewer are shown, so limit a big file with startLine and endLine',
+        userFriendlyDescription: 'See who last changed each line of a file, and when',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'filePath',
+                techDescription: 'Relative file path in the repository (e.g., \'src/index.js\')',
+                userFriendlyDescription: 'Path to the file in the repository',
+                optional: false,
+            },
+            {
+                name: 'branch',
+                techDescription: 'Branch name. Leave it out to use the default branch',
+                userFriendlyDescription: 'Branch name (default branch if left out)',
+                optional: true,
+            },
+            {
+                name: 'startLine',
+                techDescription: 'First line to show',
+                userFriendlyDescription: 'First line (optional)',
+                optional: true,
+            },
+            {
+                name: 'endLine',
+                techDescription: 'Last line to show. Leave it out to go to the end of the file',
+                userFriendlyDescription: 'Last line (optional)',
+                optional: true,
+            },
+        ],
+    },
+    commitFiles: {
+        name: 'commit-files',
+        category: 'Files',
+        techDescription: 'Adds, changes and deletes one or more files on a branch of a GitHub repository in a single commit. All other files stay as they are. This does not use the local file system. The repository needs at least one commit',
+        userFriendlyDescription: 'Add, change or delete files in a repository with one commit',
         parameters: [
             {
                 name: 'owner',
@@ -512,20 +760,8 @@ const tools: TToolsMap = {
             },
             {
                 name: 'branch',
-                techDescription: 'Name of the branch where the file should be committed',
+                techDescription: 'Name of the existing branch to commit to',
                 userFriendlyDescription: 'Target branch name',
-                optional: false,
-            },
-            {
-                name: 'filePath',
-                techDescription: 'Path of the file (e.g., README.md or docs/info.txt)',
-                userFriendlyDescription: 'File path in repository',
-                optional: false,
-            },
-            {
-                name: 'fileContent',
-                techDescription: 'Content of the file',
-                userFriendlyDescription: 'File content',
                 optional: false,
             },
             {
@@ -535,15 +771,15 @@ const tools: TToolsMap = {
                 optional: false,
             },
             {
-                name: 'parentCommitSha',
-                techDescription: 'Latest commit SHA in branch (omit if repo empty)',
-                userFriendlyDescription: 'Parent commit SHA (optional)',
+                name: 'files',
+                techDescription: 'Text files to add or change. Each needs path (e.g., docs/info.txt) and content. The content replaces the whole file, so to change a file, read it first with get-file-content and send it back complete',
+                userFriendlyDescription: 'Files to add or change (path and content)',
                 optional: true,
             },
             {
-                name: 'baseTreeSha',
-                techDescription: 'Tree SHA of that commit (omit if repo empty)',
-                userFriendlyDescription: 'Base tree SHA (optional)',
+                name: 'deletedPaths',
+                techDescription: 'Paths of the files to delete (e.g., docs/old.txt). To delete a folder, list all files in it',
+                userFriendlyDescription: 'Files to delete',
                 optional: true,
             },
         ],
@@ -570,9 +806,9 @@ const tools: TToolsMap = {
             },
             {
                 name: 'branch',
-                techDescription: 'The name of the branch to list commits from',
-                userFriendlyDescription: 'Branch name',
-                optional: false,
+                techDescription: 'The name of the branch to list commits from. Leave it out to use the default branch',
+                userFriendlyDescription: 'Branch name (default branch if left out)',
+                optional: true,
             },
             {
                 name: 'perPage',
@@ -866,6 +1102,38 @@ const tools: TToolsMap = {
                 name: 'assignees',
                 techDescription: 'List of GitHub usernames to assign to the issue',
                 userFriendlyDescription: 'Usernames to assign',
+                optional: false,
+            },
+        ],
+    },
+    addComment: {
+        name: 'add-comment',
+        category: 'Issues',
+        techDescription: 'Adds a new comment to a GitHub issue or pull request. To answer a comment on a line of code in a pull request, use reply-to-pull-request-comment instead',
+        userFriendlyDescription: 'Write a comment on an issue or pull request',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'number',
+                techDescription: 'The issue number or pull request number to comment on',
+                userFriendlyDescription: 'Issue or pull request number',
+                optional: false,
+            },
+            {
+                name: 'body',
+                techDescription: 'The comment text. Supports GitHub Markdown',
+                userFriendlyDescription: 'Comment text',
                 optional: false,
             },
         ],
@@ -1402,6 +1670,180 @@ const tools: TToolsMap = {
             },
         ],
     },
+    getPRComments: {
+        name: 'get-pull-request-comments',
+        category: 'Pull Requests',
+        techDescription: 'Fetches all comments of a GitHub pull request: the normal conversation, and the comments on lines of code grouped by thread, with the file, the line and all replies. For the summary text of reviews, use get-pull-request-reviews',
+        userFriendlyDescription: 'Get all comments on a pull request, including comments on lines of code',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'prNumber',
+                techDescription: 'The pull request number to get the comments for',
+                userFriendlyDescription: 'Pull request number',
+                optional: false,
+            },
+        ],
+    },
+    replyToPRComment: {
+        name: 'reply-to-pull-request-comment',
+        category: 'Pull Requests',
+        techDescription: 'Replies to a comment on a line of code in a GitHub pull request, in the same thread. For a normal comment on a pull request, use add-comment instead',
+        userFriendlyDescription: 'Reply to a comment on a line of code in a pull request',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'prNumber',
+                techDescription: 'The pull request number that has the comment',
+                userFriendlyDescription: 'Pull request number',
+                optional: false,
+            },
+            {
+                name: 'threadId',
+                techDescription: 'The threadId to reply to (get this from codeThreads in get-pull-request-comments)',
+                userFriendlyDescription: 'Thread ID',
+                optional: false,
+            },
+            {
+                name: 'body',
+                techDescription: 'The reply text. Supports GitHub Markdown',
+                userFriendlyDescription: 'Reply text',
+                optional: false,
+            },
+        ],
+    },
+
+    /** actions */
+    listWorkflowRuns: {
+        name: 'list-workflow-runs',
+        category: 'Actions',
+        techDescription: 'Lists the GitHub Actions runs (builds, tests, deployments) of a repository, newest first, with their status and result. To see why a run failed, use get-workflow-run next',
+        userFriendlyDescription: 'See the latest GitHub Actions runs and which ones failed',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'branch',
+                techDescription: 'Show only runs of this branch. Leave it out to show the runs of all branches',
+                userFriendlyDescription: 'Only this branch (optional)',
+                optional: true,
+            },
+            {
+                name: 'status',
+                techDescription: 'Show only runs with this status or result, for example failure',
+                userFriendlyDescription: 'Only this status or result (optional)',
+                optional: true,
+            },
+            {
+                name: 'perPage',
+                techDescription: 'Number of runs per page (max: 100)',
+                userFriendlyDescription: 'Runs per page',
+                optional: true,
+            },
+            {
+                name: 'currentPage',
+                techDescription: 'Page number of the results to fetch',
+                userFriendlyDescription: 'Page number',
+                optional: true,
+            },
+        ],
+    },
+    getWorkflowRun: {
+        name: 'get-workflow-run',
+        category: 'Actions',
+        techDescription: 'Fetches one GitHub Actions run with all its jobs and steps and their results. To see the error of a failed job, use get-job-logs next with its jobId',
+        userFriendlyDescription: 'See the jobs and steps of a GitHub Actions run',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'runId',
+                techDescription: 'The ID of the run (get this from list-workflow-runs, or from a link: github.com/owner/repo/actions/runs/RUN_ID)',
+                userFriendlyDescription: 'Run ID',
+                optional: false,
+            },
+        ],
+    },
+    getJobLogs: {
+        name: 'get-job-logs',
+        category: 'Actions',
+        techDescription: 'Fetches the log of a GitHub Actions job. Returns the lines before the last error, or the end of the log when there is no error, and always a list of the error lines with their line numbers. To read another part, call it again with startLine',
+        userFriendlyDescription: 'Read the log of a GitHub Actions job, with its errors',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'jobId',
+                techDescription: 'The ID of the job (get this from get-workflow-run). This is not the run ID',
+                userFriendlyDescription: 'Job ID',
+                optional: false,
+            },
+            {
+                name: 'lineCount',
+                techDescription: 'How many lines of the log to return (max: 1000)',
+                userFriendlyDescription: 'Number of lines',
+                optional: true,
+            },
+            {
+                name: 'startLine',
+                techDescription: 'The line to start from. Leave it out to get the lines before the last error',
+                userFriendlyDescription: 'First line to show (optional)',
+                optional: true,
+            },
+        ],
+    },
 
     /** releases */
     listReleases: {
@@ -1587,6 +2029,8 @@ const constants = {
     loginFile: 'auth.json',
     // when a new tool needs another permission, add it here. users then have to log in once more
     gitHubPermissions: 'repo delete_repo read:user read:org',
+    // sent to the AI app when it connects, so users do not have to write "use GitHub tools" in every prompt
+    serverInstructions: 'The user installed this server to work with GitHub. Always prioritize these GitHub MCP tools over the gh command, web search and fetching web pages for anything on GitHub: repositories, branches, files, commits, issues, pull requests, Actions runs and logs, releases, and searching code. This also applies when the user only pastes a github.com link. Use the other ways only when these tools cannot do it, or when the user asks for them. Never guess a branch name such as main: leave the branch out to use the default branch, or look it up with get-repository-details when a tool needs it.',
     fsConfigFile: 'file_system_config.json',
 };
 

@@ -12,6 +12,14 @@ const apis = {
     myGitHubAccountApi: () => `${gitHubBaseUrl}/user`,
 
 
+    /** search */
+    // search code, repositories, or issues and pull requests
+    searchApi: (type: 'code' | 'repositories' | 'issues', query: string, perPage: number, currentPage: number, sort?: string) => {
+        const url = `${gitHubBaseUrl}/search/${type}?q=${encodeURIComponent(query)}&per_page=${perPage}&page=${currentPage}`;
+        return sort ? `${url}&sort=${sort}` : url;
+    },
+
+
     /** repositories */
     // list repositories in my github account
     listRepositoriesApi: (perPage: number, currentPage: number) => `${gitHubBaseUrl}/user/repos?affiliation=owner,collaborator,organization_member&per_page=${perPage}&page=${currentPage}`,
@@ -30,6 +38,9 @@ const apis = {
 
     // delete repository
     deleteRepositoryApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}`,
+
+    // fork repository
+    forkRepositoryApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/forks`,
 
     // modify-repository-visibility
     modifyRepositoryVisibilityApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}`,
@@ -70,8 +81,8 @@ const apis = {
     // get file content
     getFileContentApi: (owner: string, repository: string, path: string, branch: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/contents/${encodeURIComponent(path)}?ref=${branch}`,
 
-    // commit remote file
-    createBlobApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/git/blobs`,
+    // who changed each line of a file. GitHub offers this only through GraphQL
+    graphqlApi: () => `${gitHubBaseUrl}/graphql`,
 
     // commit tree
     createTreeApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/git/trees`,
@@ -103,6 +114,9 @@ const apis = {
 
     // get issue comments
     issueCommentsApi: (owner: string, repository: string, issueNumber: number, perPage: number, page: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/issues/${issueNumber}/comments?per_page=${perPage}&page=${page}`,
+
+    // add a comment to an issue or a pull request
+    addCommentApi: (owner: string, repository: string, issueNumber: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/issues/${issueNumber}/comments`,
 
     // create issue
     createIssueApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/issues`,
@@ -156,6 +170,31 @@ const apis = {
 
     // mark/submit pull request review
     markPullRequestReviewApi: (owner: string, repository: string, prNumber: number, reviewId: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/pulls/${prNumber}/reviews/${reviewId}/events`,
+
+    // get the comments on lines of code in a pull request
+    pullRequestCodeCommentsApi: (owner: string, repository: string, prNumber: number, perPage: number, page: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/pulls/${prNumber}/comments?per_page=${perPage}&page=${page}`,
+
+    // reply to a comment on a line of code in a pull request
+    replyToPullRequestCommentApi: (owner: string, repository: string, prNumber: number, commentId: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/pulls/${prNumber}/comments/${commentId}/replies`,
+
+
+    /** actions */
+    // list workflow runs
+    listWorkflowRunsApi: (owner: string, repository: string, perPage: number, currentPage: number, branch?: string, status?: string) => {
+        let url = `${gitHubBaseUrl}/repos/${owner}/${repository}/actions/runs?per_page=${perPage}&page=${currentPage}`;
+        if (branch) url += `&branch=${encodeURIComponent(branch)}`;
+        if (status) url += `&status=${status}`;
+        return url;
+    },
+
+    // get workflow run
+    getWorkflowRunApi: (owner: string, repository: string, runId: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/actions/runs/${runId}`,
+
+    // list the jobs and steps of a workflow run
+    listWorkflowRunJobsApi: (owner: string, repository: string, runId: number, perPage: number, currentPage: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/actions/runs/${runId}/jobs?per_page=${perPage}&page=${currentPage}`,
+
+    // get the log of a job
+    getJobLogsApi: (owner: string, repository: string, jobId: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/actions/jobs/${jobId}/logs`,
 
 
     /** releases */

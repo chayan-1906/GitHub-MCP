@@ -264,15 +264,17 @@ export const generateHomepageHTML = (toolsByCategory: Record<string, ITool[]>, p
         
                 ${categories.map(category => {
         const categoryIcons = {
-            'Profile': {icon: '👤', color: '#6f42c1'},
-            'Repositories': {icon: '📦', color: '#0366d6'},
-            'Collaboration': {icon: '🤝', color: '#28a745'},
-            'Branches': {icon: '🌿', color: '#28a745'},
-            'Files': {icon: '📄', color: '#f66a0a'},
-            'Commits': {icon: '💾', color: '#6f42c1'},
-            'Issues': {icon: '🐛', color: '#d73a49'},
-            'Pull Requests': {icon: '🔄', color: '#0366d6'},
-            'Releases': {icon: '🏷️', color: '#28a745'}
+            'Profile': {icon: '👤', color: '#6F42C1'},
+            'Search': {icon: '🔍', color: '#F66A0A'},
+            'Repositories': {icon: '📦', color: '#0366D6'},
+            'Collaboration': {icon: '🤝', color: '#28A745'},
+            'Branches': {icon: '🌿', color: '#28A745'},
+            'Files': {icon: '📄', color: '#f66A0A'},
+            'Commits': {icon: '💾', color: '#6F42C1'},
+            'Issues': {icon: '🐛', color: '#D73A49'},
+            'Pull Requests': {icon: '🔄', color: '#0366D6'},
+            'Actions': {icon: '⚙️', color: '#D73A49'},
+            'Releases': {icon: '🏷️', color: '#28A745'}
         };
         const categoryInfo = categoryIcons[category as keyof typeof categoryIcons] || {icon: '⚡', color: '#586069'};
 

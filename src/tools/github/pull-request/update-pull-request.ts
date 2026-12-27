@@ -78,17 +78,20 @@ const updatePullRequest = async (accessToken: string, owner: string, repository:
 
 export const registerTool = (server: McpServer) => {
     const toolConfig = tools.updatePR;
-    server.tool(
+    server.registerTool(
         toolConfig.name,
-        toolConfig.techDescription,
         {
-            owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
-            repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
-            prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
-            title: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'title')?.techDescription || ''),
-            body: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
-            state: z.enum(['open', 'closed']).optional().describe(toolConfig.parameters.find(p => p.name === 'state')?.techDescription || ''),
-            base: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'base')?.techDescription || ''),
+            description: toolConfig.techDescription,
+            inputSchema: {
+                owner: z.string().describe(toolConfig.parameters.find(p => p.name === 'owner')?.techDescription || ''),
+                repository: z.string().describe(toolConfig.parameters.find(p => p.name === 'repository')?.techDescription || ''),
+                prNumber: z.number().min(1).describe(toolConfig.parameters.find(p => p.name === 'prNumber')?.techDescription || ''),
+                title: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'title')?.techDescription || ''),
+                body: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'body')?.techDescription || ''),
+                state: z.enum(['open', 'closed']).optional().describe(toolConfig.parameters.find(p => p.name === 'state')?.techDescription || ''),
+                base: z.string().optional().describe(toolConfig.parameters.find(p => p.name === 'base')?.techDescription || ''),
+            },
+            annotations: {destructiveHint: true},
         },
         async ({owner, repository, prNumber, title, body, state, base}) => {
             const {accessToken, response: {content}} = await getGitHubAccessToken();
