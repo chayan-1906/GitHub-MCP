@@ -15,6 +15,7 @@ import { registerTool as createRepository } from '../tools/github/repository/cre
 import { registerTool as updateRepository } from '../tools/github/repository/update-repository';
 import { registerTool as renameRepository } from '../tools/github/repository/rename-repository';
 import { registerTool as deleteRepository } from '../tools/github/repository/delete-repository';
+import { registerTool as forkRepository } from '../tools/github/repository/fork-repository';
 import { registerTool as modifyRepositoryVisibility } from '../tools/github/repository/modify-repository-visibility';
 import { registerTool as listCollaborators } from '../tools/github/repository/list-collaborators';
 import { registerTool as addRemoveCollaborators } from '../tools/github/repository/add-remove-collaborators';
@@ -30,6 +31,7 @@ import { registerTool as listCommits } from '../tools/github/commit/list-commits
 import { registerTool as getCommitModifications } from '../tools/github/commit/get-commit-modifications';
 
 import { registerTool as getFileContent } from '../tools/github/get-file-content';
+import { registerTool as getFileBlame } from '../tools/github/get-file-blame';
 import { registerTool as commitFiles } from '../tools/github/commit-files';
 
 import { registerTool as listIssues } from '../tools/github/issue/list-issues';
@@ -82,6 +84,7 @@ async function setupMcpTools(server: McpServer) {
     updateRepository(server);
     renameRepository(server);
     deleteRepository(server);
+    forkRepository(server);
     modifyRepositoryVisibility(server);
     listCollaborators(server);
     addRemoveCollaborators(server);
@@ -97,6 +100,7 @@ async function setupMcpTools(server: McpServer) {
     getCommitModifications(server);
 
     getFileContent(server);
+    getFileBlame(server);
     commitFiles(server);
 
     listIssues(server);

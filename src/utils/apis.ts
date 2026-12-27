@@ -39,6 +39,9 @@ const apis = {
     // delete repository
     deleteRepositoryApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}`,
 
+    // fork repository
+    forkRepositoryApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/forks`,
+
     // modify-repository-visibility
     modifyRepositoryVisibilityApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}`,
 
@@ -77,6 +80,9 @@ const apis = {
 
     // get file content
     getFileContentApi: (owner: string, repository: string, path: string, branch: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/contents/${encodeURIComponent(path)}?ref=${branch}`,
+
+    // who changed each line of a file. GitHub offers this only through GraphQL
+    graphqlApi: () => `${gitHubBaseUrl}/graphql`,
 
     // commit tree
     createTreeApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/git/trees`,
