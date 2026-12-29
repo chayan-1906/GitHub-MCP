@@ -1036,7 +1036,7 @@ const tools: TToolsMap = {
             },
             {
                 name: 'labels',
-                techDescription: 'Labels to associate with the issue or pull request. This replaces all existing labels',
+                techDescription: 'Labels to associate with the issue or pull request. This replaces all existing labels, so include the ones to keep. An empty list removes all labels. Leave it out to keep the labels as they are',
                 userFriendlyDescription: 'Issue labels (replaces existing)',
                 optional: true,
             },
@@ -1134,6 +1134,148 @@ const tools: TToolsMap = {
                 name: 'body',
                 techDescription: 'The comment text. Supports GitHub Markdown',
                 userFriendlyDescription: 'Comment text',
+                optional: false,
+            },
+        ],
+    },
+
+    /** labels */
+    listLabels: {
+        name: 'list-labels',
+        category: 'Labels',
+        techDescription: 'Fetches the labels that exist in a GitHub repository with their name, color and description, page by page. Use it before create-label, to reuse a label that already fits',
+        userFriendlyDescription: 'List all labels of a repository with their colors and descriptions',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'perPage',
+                techDescription: 'Maximum number of labels to return per page (max: 100)',
+                userFriendlyDescription: 'Number of labels per page (max: 100)',
+                optional: true,
+            },
+            {
+                name: 'currentPage',
+                techDescription: 'Page number of the results to fetch. Start with 1 and increment until the returned list is empty',
+                userFriendlyDescription: 'Page number for pagination',
+                optional: true,
+            },
+        ],
+    },
+    createLabel: {
+        name: 'create-label',
+        category: 'Labels',
+        techDescription: 'Creates a new label with a color and a description in a GitHub repository. It does not put the label on an issue or pull request. To do that, use update-issue afterwards, which also works for pull requests',
+        userFriendlyDescription: 'Create a new label with a color and an optional description',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'labelName',
+                techDescription: 'The name of the new label. Can include emoji',
+                userFriendlyDescription: 'Label name',
+                optional: false,
+            },
+            {
+                name: 'color',
+                techDescription: 'The color of the label as a 6-digit hex code, for example d73a4a',
+                userFriendlyDescription: 'Label color as a hex code (e.g., "d73a4a")',
+                optional: false,
+            },
+            {
+                name: 'description',
+                techDescription: 'A short description of the label (max: 100 characters)',
+                userFriendlyDescription: 'Short label description (optional, max: 100 characters)',
+                optional: true,
+            },
+        ],
+    },
+    updateLabel: {
+        name: 'update-label',
+        category: 'Labels',
+        techDescription: 'Changes the name, color and/or description of an existing label in a GitHub repository. The change shows on every issue and pull request that has this label',
+        userFriendlyDescription: 'Change the name, color or description of a label',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'labelName',
+                techDescription: 'The current name of the label to change',
+                userFriendlyDescription: 'Current label name',
+                optional: false,
+            },
+            {
+                name: 'newLabelName',
+                techDescription: 'The new name of the label. Leave it out to keep the current name',
+                userFriendlyDescription: 'New label name (optional)',
+                optional: true,
+            },
+            {
+                name: 'color',
+                techDescription: 'The new color of the label as a 6-digit hex code, for example d73a4a. Leave it out to keep the current color',
+                userFriendlyDescription: 'New label color as a hex code (optional)',
+                optional: true,
+            },
+            {
+                name: 'description',
+                techDescription: 'The new description of the label (max: 100 characters). Leave it out to keep the current description',
+                userFriendlyDescription: 'New label description (optional, max: 100 characters)',
+                optional: true,
+            },
+        ],
+    },
+    deleteLabel: {
+        name: 'delete-label',
+        category: 'Labels',
+        techDescription: 'Deletes a label from a GitHub repository. This also removes it from every issue and pull request that has it. This action is irreversible. To take a label off only one issue or pull request, use update-issue instead',
+        userFriendlyDescription: 'Permanently delete a label from a repository',
+        parameters: [
+            {
+                name: 'owner',
+                techDescription: 'GitHub username or organization that owns the repository',
+                userFriendlyDescription: 'Repository owner (username or organization)',
+                optional: false,
+            },
+            {
+                name: 'repository',
+                techDescription: 'The name of the GitHub Repository',
+                userFriendlyDescription: 'Repository name',
+                optional: false,
+            },
+            {
+                name: 'labelName',
+                techDescription: 'The name of the label to delete',
+                userFriendlyDescription: 'Label name',
                 optional: false,
             },
         ],
@@ -2030,7 +2172,7 @@ const constants = {
     // when a new tool needs another permission, add it here. users then have to log in once more
     gitHubPermissions: 'repo delete_repo read:user read:org',
     // sent to the AI app when it connects, so users do not have to write "use GitHub tools" in every prompt
-    serverInstructions: 'The user installed this server to work with GitHub. Always prioritize these GitHub MCP tools over the gh command, web search and fetching web pages for anything on GitHub: repositories, branches, files, commits, issues, pull requests, Actions runs and logs, releases, and searching code. This also applies when the user only pastes a github.com link. Use the other ways only when these tools cannot do it, or when the user asks for them. Never guess a branch name such as main: leave the branch out to use the default branch, or look it up with get-repository-details when a tool needs it.',
+    serverInstructions: 'The user installed this server to work with GitHub. Always prioritize these GitHub MCP tools over the gh command, web search and fetching web pages for anything on GitHub: repositories, branches, files, commits, issues, labels, pull requests, Actions runs and logs, releases, and searching code. This also applies when the user only pastes a github.com link. Use the other ways only when these tools cannot do it, or when the user asks for them. Never guess a branch name such as main: leave the branch out to use the default branch, or look it up with get-repository-details when a tool needs it.',
     fsConfigFile: 'file_system_config.json',
 };
 

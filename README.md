@@ -1,6 +1,6 @@
 # 🐙 GitHub MCP Server
 
-[![Version](https://img.shields.io/badge/version-2.1.0-blue.svg)](https://github.com/chayan-1906/GitHub-MCP)
+[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](https://github.com/chayan-1906/GitHub-MCP)
 [![Node.js](https://img.shields.io/badge/node.js-22.24+-green.svg)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/typescript-7.1.2-blue.svg)](https://www.typescriptlang.org/)
 [![Express](https://img.shields.io/badge/express-5.3.0-black.svg)](https://expressjs.com/)
@@ -24,17 +24,17 @@ It is strong at **managing your own repositories**: create, rename and fork them
 
 The executable works with [Claude Desktop](https://claude.ai/download) and [Claude Code](https://claude.com/claude-code).
 
-> **Updating from v2.0.0?** Quit all Claude apps, then replace the old executable with the new one in the same place. Your login stays.
+> **Updating from v2.0.0 or v2.1.0?** Quit all Claude apps, then replace the old executable with the new one in the same place. Your login stays.
 >
 > **Updating from v1.x?** Quit all Claude apps before you start the new version, then log in with GitHub once more.
 
 #### 1. Download the Executable:
 
 **macOS (Apple silicon):**
-📦 [Download macOS Executable](https://github.com/chayan-1906/GitHub-MCP/releases/download/v2.1.0/github)
+📦 [Download macOS Executable](https://github.com/chayan-1906/GitHub-MCP/releases/latest/download/github)
 
 **Windows:**
-📦 [Download Windows Executable](https://github.com/chayan-1906/GitHub-MCP/releases/download/v2.1.0/github.exe)
+📦 [Download Windows Executable](https://github.com/chayan-1906/GitHub-MCP/releases/latest/download/github.exe)
 
 #### 2. Run the Executable:
 
@@ -74,7 +74,7 @@ You can now stop the executable you started in Step 2. Claude starts it by itsel
 Visit the homepage to browse all available tools while Claude or the executable is running:
 
 - **Homepage**: **http://localhost:20253/**
-- See all 56 GitHub tools with user-friendly descriptions
+- See all 60 GitHub tools with user-friendly descriptions
 - Great for understanding what the server can do
 
 #### 6. Start Asking Tasks:
@@ -176,6 +176,11 @@ documentation: [GitHub MCP User Guide](https://versed-blinker-33e.notion.site/Gi
 | `assign-issue`                 | Issues        | Assigns one or more GitHub users to a GitHub issue                                                                                                                                                                         |
 | `add-comment`                  | Issues        | Adds a new comment to a GitHub issue or pull request                                                                                                                                                                      |
 |                                |               |                                                                                                                                                                                                                            |
+| `list-labels`                  | Labels        | Fetches the labels that exist in a GitHub repository with their name, color and description, page by page                                                                                                                  |
+| `create-label`                 | Labels        | Creates a new label with a color and a description in a GitHub repository. To put it on an issue or pull request, use `update-issue`                                                                                       |
+| `update-label`                 | Labels        | Changes the name, color and/or description of an existing label in a GitHub repository                                                                                                                                     |
+| `delete-label`                 | Labels        | Deletes a label from a GitHub repository, and from every issue and pull request that has it. This action is irreversible                                                                                                   |
+|                                |               |                                                                                                                                                                                                                            |
 | `list-pull-requests`           | Pull Requests | Fetches all pull requests from a GitHub repository, page by page. Filter by state and sort options available                                                                                                               |
 | `get-pull-request-details`     | Pull Requests | Fetches detailed information about a specific GitHub pull request by PR number                                                                                                                                             |
 | `create-pull-request`          | Pull Requests | Creates a new pull request in a GitHub repository. Compares changes between two branches and creates a PR for review                                                                                                       |
@@ -204,6 +209,32 @@ documentation: [GitHub MCP User Guide](https://versed-blinker-33e.notion.site/Gi
 ---
 
 ## 📋 Changelog
+
+### v2.2.0 (2026-12-30)
+
+You do not need to log in again when you update from v2.0.0 or v2.1.0.
+
+#### ✨ New Features
+
+- **Labels**: See, create, change and delete the labels of a repository, with their colors and descriptions, with `list-labels`, `create-label`, `update-label` and `delete-label`
+
+#### 🔄 Changes
+
+- **Clearer errors**: The label, GitHub Actions, blame, fork and `commit-files` tools now also say which field is wrong when GitHub sends only a code, for example `name already exists`
+- **Download links**: The links in this README always download the latest version
+
+#### 🐛 Bug Fixes
+
+- `update-issue` could not remove the last label from an issue or pull request
+
+#### 📦 Dependencies
+
+- **minimatch**: Updated from `^11.0.28` to `^11.0.31`
+- **tsx**: Updated from `^4.23.16` to `^4.23.18`
+
+#### 📊 Statistics
+
+- **Total Tools**: 60 (increased from 56 in v2.1.0)
 
 ### v2.1.0 (2026-12-27)
 
@@ -355,6 +386,7 @@ You do not need to log in again when you update from v2.0.0.
 - **📊 Repository Management**: Complete CRUD operations for repositories
 - **🌳 Branch Operations**: Create, list, and manage branches
 - **📝 Issue Tracking**: Full issue lifecycle management
+- **🎨 Labels**: Create, change, and delete labels with colors and descriptions
 - **🔀 Pull Request Management**: Create, review, merge, and manage pull requests
 - **👥 Collaboration**: Manage collaborators and permissions
 - **📁 File Operations**: Read, write, and commit files

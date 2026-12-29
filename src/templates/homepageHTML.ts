@@ -272,6 +272,7 @@ export const generateHomepageHTML = (toolsByCategory: Record<string, ITool[]>, p
             'Files': {icon: '📄', color: '#f66A0A'},
             'Commits': {icon: '💾', color: '#6F42C1'},
             'Issues': {icon: '🐛', color: '#D73A49'},
+            'Labels': {icon: '🎨', color: '#F66A0A'},
             'Pull Requests': {icon: '🔄', color: '#0366D6'},
             'Actions': {icon: '⚙️', color: '#D73A49'},
             'Releases': {icon: '🏷️', color: '#28A745'}

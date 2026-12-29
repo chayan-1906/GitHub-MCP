@@ -43,6 +43,11 @@ import { registerTool as updateIssueState } from '../tools/github/issue/update-i
 import { registerTool as assignIssue } from '../tools/github/issue/assign-issue';
 import { registerTool as addComment } from '../tools/github/issue/add-comment';
 
+import { registerTool as listLabels } from '../tools/github/label/list-labels';
+import { registerTool as createLabel } from '../tools/github/label/create-label';
+import { registerTool as updateLabel } from '../tools/github/label/update-label';
+import { registerTool as deleteLabel } from '../tools/github/label/delete-label';
+
 import { registerTool as listPRs } from '../tools/github/pull-request/list-prs';
 import { registerTool as getPRDetails } from '../tools/github/pull-request/get-pull-request-details';
 import { registerTool as createPR } from '../tools/github/pull-request/create-pull-request';
@@ -111,6 +116,11 @@ async function setupMcpTools(server: McpServer) {
     updateIssueState(server);
     assignIssue(server);
     addComment(server);
+
+    listLabels(server);
+    createLabel(server);
+    updateLabel(server);
+    deleteLabel(server);
 
     listPRs(server);
     getPRDetails(server);
