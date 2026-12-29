@@ -21,7 +21,7 @@ app.use('/auth', AuthRoutes);
 const server = new McpServer(
     {
         name: 'GitHub',
-        version: '2.1.0',
+        version: '2.2.0',
     },
     {instructions: constants.serverInstructions},
 );

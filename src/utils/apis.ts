@@ -131,6 +131,20 @@ const apis = {
     assignIssueApi: (owner: string, repository: string, issueNumber: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/issues/${issueNumber}/assignees`,
 
 
+    /** labels */
+    // list the labels of a repository
+    listLabelsApi: (owner: string, repository: string, perPage: number, currentPage: number) => `${gitHubBaseUrl}/repos/${owner}/${repository}/labels?per_page=${perPage}&page=${currentPage}`,
+
+    // create label
+    createLabelApi: (owner: string, repository: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/labels`,
+
+    // update label
+    updateLabelApi: (owner: string, repository: string, labelName: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/labels/${encodeURIComponent(labelName)}`,
+
+    // delete label
+    deleteLabelApi: (owner: string, repository: string, labelName: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/labels/${encodeURIComponent(labelName)}`,
+
+
     /** pull requests */
     // list pull requests
     listPullRequestsApi: (owner: string, repository: string, state: string, perPage: number, page: number, sort: string, direction: string) => `${gitHubBaseUrl}/repos/${owner}/${repository}/pulls?state=${state}&sort=${sort}&direction=${direction}&per_page=${perPage}&page=${page}`,

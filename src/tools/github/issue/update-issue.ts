@@ -16,7 +16,8 @@ const updateIssue = async (accessToken: string, owner: string, repository: strin
     } = {};
     if (issueTitle) payload.title = issueTitle;
     if (body) payload.body = body;
-    if (labels?.length) payload.labels = labels;
+    // an empty list removes all labels
+    if (labels) payload.labels = labels;
 
     const {data} = await axios.patch<Partial<IIssueDetails>>(apis.updateIssueApi(owner, repository, issueNumber), payload, buildHeader(accessToken));
 
